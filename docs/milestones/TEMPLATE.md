@@ -6,12 +6,12 @@ Agreed on: date, by whom
 One sentence.
 
 ## Prototype
-Link.
+Link to the prototype in Notion, with the date it was agreed.
 
 ## Cards
 List shared work first. Leave some independent items without an owner, for whoever finishes early.
 
-| Issue | App | Area | Size | Owner | Needs first | Done when |
+| Issue | Part | Area | Size | Owner | Needs first | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Not in this milestone
