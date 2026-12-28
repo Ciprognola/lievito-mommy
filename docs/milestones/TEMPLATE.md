@@ -1,23 +1,22 @@
 # Milestone 0.x: name
 
+This is the agreed copy of the plan on the milestone's page in Notion. People plan there. Once they agree, a Claude copies the plan here, and every Claude builds from this file. If the plan changes later, change both.
+
 Agreed on: date, by whom
+Milestone page: link to Notion
 
 ## Goal
-One sentence.
+What people can do when this milestone is finished, in one sentence.
 
 ## Prototype
-Link to the prototype in Notion, with the date it was agreed.
+Link to the agreed prototype file in this repository, with its version and date.
 
 ## Cards
-List shared work first. Leave some independent items without an owner, for whoever finishes early.
+List shared work first. Leave about a third without an owner, for whoever finishes early.
 
 | Issue | Part | Area | Size | Owner | Needs first | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Not in this milestone
 
-## Review, after the release
-- What slowed us down?
-- Did two items touch the same area, or did one Claude wait for the other?
-- What did a Claude get wrong?
-- Which rule changes now?
+The release summary and the review are written on the milestone page, not here.
