@@ -159,6 +159,8 @@ Shared work goes first. One area belongs to one Claude. About a third stays unas
 
 **Not in this milestone:**
 
+Once agreed, a Claude copies this plan to docs/milestones in GitHub.
+
 ## 3. Build
 
 Press New card for each item. The board is in Cards and the pull requests are in GitHub.
@@ -185,6 +187,9 @@ Press New card for each item. The board is in Cards and the pull requests are in
 | What slowed us down? |  |
 | Did two items touch the same area, or did one Claude wait? |  |
 | What did a Claude get wrong? |  |
+| How many pull requests were sent back, and why? |  |
+| How many fixes were needed after the release? |  |
+| Has Notion, GitHub or Claude added something worth using? |  |
 | Which rule changes? |  |
 
 Press New decision for each lesson or rule change.
