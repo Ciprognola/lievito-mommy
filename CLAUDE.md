@@ -1,6 +1,6 @@
 # Working rules
 
-These rules apply to every Claude and every person working in this repository.
+These rules apply to every Claude and every person working in this repository. They are general. What is specific to this project, such as its parts, people and approvals, is in [PROJECT.md](PROJECT.md). Read that first.
 
 ## Before you write code
 - Read the current plan in `docs/milestones/`. Build only what it contains.
@@ -19,22 +19,24 @@ These rules apply to every Claude and every person working in this repository.
 
 ## Branches and pull requests
 - Use one issue, one branch and one pull request.
-- Name branches `android/<issue>-<short-name>`, `web/...`, `shared/...` or `docs/...`.
+- Name branches `<part>/<issue>-<short-name>`, with a part from `PROJECT.md`, or `docs/...`.
 - Open pull requests as drafts and fill in the template. Say what you tested and what you did not.
-- Do not mix `android/` and `web/` changes in one pull request.
-- Changes to `shared/` or to this file get their own pull request, because they affect both apps.
+- Do not mix changes to two parts in one pull request.
+- Changes to shared work or to these rules get their own pull request, because they affect everyone.
 - The other Claude reviews your pull request where it can. Its review is advice, not approval.
-- The project owner approves every pull request in this repository by merging it.
+- `PROJECT.md` says which person approves.
 - Never merge, approve, publish a release or push to `main`. People do that.
 - Never skip or weaken a test to make a check pass.
 
 ## Versions
-- `v0.1.0` marks a milestone and is released when both apps are ready.
-- `android-v0.1.1` and `web-v0.1.1` mark fixes to one app.
+- `v0.1.0` marks a milestone and is released when every part is ready.
+- `<part>-v0.1.1` marks a fix to one part.
+- `framework-v1.0` marks a version of these rules and templates.
 
 ## Safety
 - Never commit passwords, keys or tokens. Use GitHub secrets.
 - Do not put personal details in code, issues or test data.
 
 ## Keep the record
+- Keep these rules general. Put anything specific to this project in `PROJECT.md`.
 - When a rule here causes a problem, say so in the pull request, so that the milestone review can change it.

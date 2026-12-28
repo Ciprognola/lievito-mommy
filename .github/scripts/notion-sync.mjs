@@ -6,7 +6,11 @@ const API = 'https://api.notion.com/v1';
 const {
   NOTION_TOKEN, CARDS_DATA_SOURCE, GITHUB_DATA_SOURCE,
   GITHUB_EVENT_NAME, GITHUB_EVENT_PATH, GITHUB_REPOSITORY,
+  ALL_PARTS, PART_FIELD,
 } = process.env;
+
+// Branch and tag prefix of each part of the project, with its option name in Notion.
+const PARTS = JSON.parse(process.env.PARTS ?? '{}');
 
 // The repository is public, so only issues from people who work on it may change cards.
 const TRUSTED = ['OWNER', 'MEMBER', 'COLLABORATOR'];
@@ -90,14 +94,14 @@ async function syncPullRequest(pr) {
 
   let state = pr.draft ? 'Draft' : 'Open';
   if (pr.state === 'closed') state = pr.merged ? 'Merged' : 'Closed';
-  const app = { android: 'Android', web: 'Web' }[pr.head.ref.split('/')[0]] ?? 'Both';
+  const part = PARTS[pr.head.ref.split('/')[0]] ?? ALL_PARTS;
   const versions = [...new Set(cards.map((card) => plain(card.properties.Version)).filter(Boolean))];
 
   await saveGitHubEntry(pr.html_url, {
     Name: { title: text(`#${pr.number} ${pr.title}`) },
     Kind: { select: { name: 'Pull request' } },
     State: { select: { name: state } },
-    App: { select: { name: app } },
+    [PART_FIELD]: { select: { name: part } },
     Version: { rich_text: text(versions.join(', ')) },
     Updated: { date: { start: pr.updated_at } },
     Card: { relation: cards.map(({ id }) => ({ id })) },
@@ -112,12 +116,13 @@ async function syncPullRequest(pr) {
 }
 
 async function syncRelease(release) {
-  const [, prefix, version] = release.tag_name.match(/^(?:(android|web)-)?v?(.+)$/);
+  const prefix = Object.keys(PARTS).find((key) => release.tag_name.startsWith(`${key}-`));
+  const version = release.tag_name.slice(prefix ? prefix.length + 1 : 0).replace(/^v/, '');
   await saveGitHubEntry(release.html_url, {
     Name: { title: text(release.name || release.tag_name) },
     Kind: { select: { name: 'Release' } },
     State: { select: { name: 'Released' } },
-    App: { select: { name: { android: 'Android', web: 'Web' }[prefix] ?? 'Both' } },
+    [PART_FIELD]: { select: { name: PARTS[prefix] ?? ALL_PARTS } },
     Version: { rich_text: text(version) },
     Updated: { date: { start: release.published_at } },
   });
