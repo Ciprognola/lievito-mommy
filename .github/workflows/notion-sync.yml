@@ -1,0 +1,30 @@
+name: Update Notion
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, edited, reopened, ready_for_review, converted_to_draft, closed]
+  release:
+    types: [published, edited]
+
+permissions:
+  contents: read
+
+# One run at a time per issue, pull request or release, so none is added twice.
+concurrency:
+  group: notion-${{ github.event_name }}-${{ github.event.issue.number || github.event.pull_request.number || github.event.release.id }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/notion-sync.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          CARDS_DATA_SOURCE: 444a585d-4d81-81a1-a8bb-000bc09747ef
+          GITHUB_DATA_SOURCE: 444a585d-4d81-81fe-aebe-000b7afde1d9
