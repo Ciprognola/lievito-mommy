@@ -3,7 +3,7 @@ name: Bug
 about: Something does not work as planned
 labels: bug
 ---
-**App and version:**
+**Part and version:**
 
 ## What happened
 

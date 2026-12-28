@@ -26,5 +26,9 @@ jobs:
       - run: node .github/scripts/notion-sync.mjs
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          # Settings for this project. The script itself is general.
+          PARTS: '{"android": "Android", "web": "Web"}'
+          ALL_PARTS: Both
+          PART_FIELD: App
           CARDS_DATA_SOURCE: 444a585d-4d81-81a1-a8bb-000bc09747ef
           GITHUB_DATA_SOURCE: 444a585d-4d81-81fe-aebe-000b7afde1d9
