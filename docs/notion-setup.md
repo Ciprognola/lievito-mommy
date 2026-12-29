@@ -118,6 +118,7 @@ The fields are the form, so there is no page template.
 | Needs first | Relation | Cards |
 | Done when | Text | |
 | GitHub issue* | URL | |
+| Google Drive File | Connection | Optional. Links a card to a private file. See [new-project.md](new-project.md#6-make-a-place-for-private-files) |
 
 ### GitHub
 Filled in by the workflow. Nobody edits it by hand.
