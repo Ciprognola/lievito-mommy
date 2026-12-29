@@ -19,6 +19,7 @@ These rules apply to every Claude and every person working in this repository. T
 
 ## Branches and pull requests
 - Use one issue, one branch and one pull request.
+- Every pull request targets `main`. One that targets another branch shows as merged without reaching `main`.
 - Name branches `<part>/<issue>-<short-name>`, with a part from `PROJECT.md`, or `docs/...`.
 - Open pull requests as drafts and fill in the template. Say what you tested and what you did not.
 - Do not mix changes to two parts in one pull request.
