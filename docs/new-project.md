@@ -30,15 +30,17 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
    | Check | Good when |
    | --- | --- |
    | Open each database from the copied Home | Its path at the top shows the new Home |
-   | Press each of the four buttons | The new page lands in the new project's database |
-   | Press Make a card on an idea | The card lands in the new Cards |
+   | Press New idea, New milestone and New decision | The new page lands in the new project's database |
+   | Press Make a card on an idea and on a milestone | The card lands in the new Cards, linked to that idea or milestone |
    | Look at each list or board inside a page | It shows the new project's database |
    | Open the Milestone field of an idea | It offers the new project's milestones |
-   | Change a word in the navigation bar on the new Home | The bar changes on the new pages, and not in the old project |
+   | Follow the Go to link on an idea and on a milestone | It opens the new project's page. Expect this to fail, because the addresses are written in the formulas |
+   | Follow every link in the bar with the path | It opens the new project's pages |
+   | Change a word in the bar on the new Home | The bar changes on the new pages, and not in the old project |
 
 3. Delete the test pages, also where one landed in the old project. Repair what failed, using [notion-setup.md](notion-setup.md). A person has to repair the buttons in Notion.
 4. Only then, empty the copied databases and pages. Leave the idea and milestone templates in place.
-5. Set the options of the Part, Owner and Milestone fields for the new project. Update the navigation bar, and remove links to pages that belong only to the old project.
+5. Set the options of the Part and Owner fields for the new project. Write its facts on Home, and remove pages that belong only to the old project.
 
 ## 3. Connect GitHub to Notion
 1. **Person:** follow the setup in [notion-sync.md](notion-sync.md). Make a new connection for this project, give it only the new Home page, and save its token as a repository secret. Never reuse or paste a token.
@@ -66,14 +68,14 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
 **Person:** invite them to Notion as a member and to the repository as a collaborator. They connect their own Claude to both. Each Claude must be able to open Home and read `CLAUDE.md`.
 
 ## 6. Check it with one tiny card
-Take one small, real item through the whole cycle:
+Take one small, real item through the whole path. Each stage page says what to do and when to move on. Press Next step on the milestone at the end of each stage.
 
-1. Press New idea, fill it in, and move it to Agreed.
-2. Press New milestone, and fill in the prototype and the plan.
-3. Press Make a card, and open a GitHub issue with the card's link on its "Notion card" line.
+1. On 1. Idea, press New idea, fill it in, and move it to Agreed.
+2. On 2. Prototype, press New milestone, and fill in the prototype and the plan.
+3. Press Make a card on the milestone, and open a GitHub issue with the card's link on its "Notion card" line.
 4. Open a pull request that says `Closes #` and the issue number. The card should move to Doing.
 5. **Person:** approve and merge. The card should move to Done.
 6. **Person:** publish the release. It should appear in the GitHub database.
-7. Fill in the review, and press New decision for anything to change.
+7. Fill in the review on the milestone's page. On 6. Review, press New decision for anything to change.
 
 The project is ready when every step worked without a repair. Correct this guide where it did not.

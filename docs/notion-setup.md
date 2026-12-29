@@ -6,31 +6,33 @@ A Claude connected to Notion can make everything here except the buttons. The bu
 
 ## Pages
 
-| Page | What it holds |
-| --- | --- |
-| Home | What the project is, its status, the nine steps, release summaries |
-| Ideas and prototypes | The ideas, as a board by stage |
-| Research | Questions, answers and sources |
-| How we work | The framework, and the guide for a new project |
+Work follows one path: Home, 1. Idea, 2. Prototype, 3. Plan, 4. Build, 5. Release, 6. Review, then back to 1. Idea. The six stages and Library are the only pages directly under Home.
 
-Five databases sit under Home: Ideas, Milestones, Cards, GitHub, Decisions and lessons.
-
-### Navigation bar
-One synced block, with its original at the top of Home. Paste it as a synced copy at the top of every other page and of the idea and milestone templates. It holds links to every page and database, and a row with four buttons: New idea, New milestone, New card, New decision. Set the pages to full width, or the button names are cut short.
-
-### The nine steps on Home
-
-| Step | Where | What you do |
+| Page | What it shows | Button |
 | --- | --- | --- |
-| 1. Start | Home | See where the project stands |
-| 2. Write an idea | Ideas and prototypes | Press New idea and fill it in. Press Next step until it is Agreed |
-| 3. Agree the prototype | Milestones | Press New milestone, add the prototype and agree it. Then press Next step |
-| 4. Split the work | Milestones | Check who builds what under Plan. Then press Next step |
-| 5. Make the cards | Cards | Press New card for each item, or Make a card on an agreed idea |
-| 6. Build, review, merge | GitHub | Approve and merge. The card moves by itself |
-| 7. Release | Milestones | Run the last check and publish on GitHub. Then press Next step |
-| 8. Review | Milestones | Fill in Review. Press New decision for each thing to change next time |
-| 9. Use it again | How we work | Start the next project from there |
+| Home | The six stages, the milestones that are not done, and what the project is | |
+| 1. Idea | Ideas by stage | New idea |
+| 2. Prototype | Milestones in Prototype, and agreed ideas without a milestone | New milestone |
+| 3. Plan | Milestones in Plan, and cards to do | |
+| 4. Build | Milestones in Build, open pull requests, and the card board | |
+| 5. Release | Milestones in Release, published releases, and release summaries | |
+| 6. Review | Milestones in Review, and decisions and lessons | New decision |
+| Library | How we work, Research, and the five full databases | |
+
+The databases are Ideas, Milestones, Cards, GitHub, and Decisions and lessons.
+
+### The parts of a stage page
+Every stage page has the same parts, in this order:
+
+1. The bar with the path
+2. A picture with the current stage marked
+3. One line on what the stage is for
+4. Three boxes: You, Claude, and Ready to move on when. The page's button is in the You box.
+5. Live lists of what is in this stage now
+6. A link back, and a link to the next stage
+
+### The bar
+One synced block that holds the path from Home to 6. Review, with a link to each page. The original is at the top of Home. Paste it as a synced copy at the top of every other page and of the idea and milestone templates, so that one change on Home reaches them all.
 
 ## Databases
 
@@ -44,7 +46,9 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | Stage | Select | New, Trying, Agreed, Not now |
 | Next step, Make a card | Button | See [Buttons](#buttons) |
 | What to do now | Formula | See [Formulas](#formulas) |
-| Milestone | Relation | Milestones, two-way |
+| Milestone | Relation | Milestones, two-way with its Ideas field |
+| Cards | Relation | Cards, two-way with its From idea field |
+| Go to | Formula | A link to 1. Idea. Once Agreed, to 2. Prototype without a milestone and to 3. Plan with one |
 
 ### Milestones
 
@@ -52,11 +56,15 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | --- | --- | --- |
 | Name | Title | |
 | Stage | Select | Prototype, Plan, Build, Release, Review, Done |
-| Next step | Button | See [Buttons](#buttons) |
+| Next step, Make a card | Button | See [Buttons](#buttons) |
 | What to do now | Formula | See [Formulas](#formulas) |
 | Version | Text | |
 | Release date | Date | |
-| Ideas | Relation | Ideas, two-way |
+| Ideas | Relation | Ideas, two-way with its Milestone field |
+| Cards | Relation | Cards, two-way with its For milestone field |
+| Go to | Formula | A link to the page of the current stage. Once Done, to 1. Idea |
+
+On both, show the stage, the buttons, Go to and What to do now at the top of the page.
 
 ### Cards
 The fields are the form, so there is no page template.
@@ -65,7 +73,8 @@ The fields are the form, so there is no page template.
 | --- | --- | --- |
 | Name | Title | |
 | Status* | Select | To do*, Doing*, Done* |
-| Milestone | Select | One option per milestone |
+| For milestone | Relation | Milestones, two-way with its Cards field |
+| From idea | Relation | Ideas, two-way with its Cards field |
 | Version* | Text | |
 | Part, or the name set in `PART_FIELD`* | Select | One option per part, and one for all parts* |
 | Type | Select | Feature, Enhancement, Bug, Setup |
@@ -105,7 +114,7 @@ The fields are the form, so there is no page template.
 ## Page templates
 
 ### New idea
-Sets Stage to New. Starts with the navigation bar, then:
+Sets Stage to New. Starts with the bar, then:
 
 ```markdown
 ## The idea
@@ -133,12 +142,12 @@ Put pictures or a small prototype here, and leave comments.
 ```
 
 ### New milestone
-Sets Stage to Prototype. Starts with the navigation bar, then:
+Sets Stage to Prototype. Starts with the bar, then:
 
 ```markdown
 **Goal:** what people can do when this milestone is finished.
 
-## 1. Prototype
+## 2. Prototype
 
 Put the HTML prototype here. Nobody writes code while the status is Draft.
 
@@ -149,9 +158,9 @@ Put the HTML prototype here. Nobody writes code while the status is Draft.
 - [ ] Person A agrees
 - [ ] Person B agrees
 
-## 2. Plan
+## 3. Plan
 
-Shared work goes first. One area belongs to one Claude. About a third stays unassigned.
+Make a card for each item. Shared work goes first. One area belongs to one Claude. About a third stays unassigned.
 
 | Item | Area | Size | Needs first | Built by |
 | --- | --- | --- | --- | --- |
@@ -161,16 +170,16 @@ Shared work goes first. One area belongs to one Claude. About a third stays unas
 
 Once agreed, a Claude copies this plan to docs/milestones in GitHub.
 
-## 3. Build
+## 4. Build
 
-Press New card for each item. The board is in Cards and the pull requests are in GitHub.
+The board and the pull requests are in 4. Build.
 
-## 4. Release
+## 5. Release
 
 - [ ] Every card is Done or moved to a later milestone
 - [ ] Each part is checked by a person
 - [ ] A person publishes the release on GitHub
-- [ ] The summary below is copied to Home
+- [ ] The summary below is copied to the page 5. Release
 
 **New:**
 
@@ -178,7 +187,7 @@ Press New card for each item. The board is in Cards and the pull requests are in
 
 **Known problem:**
 
-## 5. Review
+## 6. Review
 
 | Question | Answer |
 | --- | --- |
@@ -199,37 +208,23 @@ Press New decision for each lesson or rule change.
 
 "Page added" is the page that the first action made. Every "Open" action uses Centre peek, a window over the current page.
 
-### In the navigation bar
-
-| Button | First action | Second action |
-| --- | --- | --- |
-| New idea | Add page to Ideas, with the template New idea | Open Page added |
-| New milestone | Add page to Milestones, with the template New milestone | Open Page added |
-| New card | Add page to Cards. Status = To do, Milestone = the current one | Open Page added |
-| New decision | Add page to Decisions and lessons. State = Open, Kind = Decision | Open Page added |
-
-### On each idea
-
-| Button | Actions |
-| --- | --- |
-| Next step | Edit property on This page: Stage = the first formula below |
-| Make a card | Add page to Cards, with Name = the idea's name, Status = To do, Milestone = the current one. Then open Page added |
-
-### On each milestone
-
-| Button | Actions |
-| --- | --- |
-| Next step | Edit property on This page: Stage = the second formula below |
+| Button | Where | First action | Second action |
+| --- | --- | --- | --- |
+| New idea | 1. Idea | Add page to Ideas, with the template New idea | Open Page added |
+| New milestone | 2. Prototype | Add page to Milestones, with the template New milestone | Open Page added |
+| New decision | 6. Review | Add page to Decisions and lessons. State = Open, Kind = Decision | Open Page added |
+| Make a card | Each milestone | Add page to Cards. For milestone = This page, Status = To do | Open Page added |
+| Make a card | Each idea | Add page to Cards. Name = This page's Name, Status = To do, From idea = This page, For milestone = This page's Milestone | Open Page added |
+| Next step | Each idea | Edit property on This page: Stage = the first formula below | |
+| Next step | Each milestone | Edit property on This page: Stage = the second formula below | |
 
 ### Limits
-- New card and Make a card always fill in the same milestone. Change it in both buttons when work moves to the next one.
 - Next step only changes the stage. It does not check boxes, make cards or publish anything.
-- Make a card works at any stage, so check that the idea is Agreed first.
-- A card made from an idea does not link back to it.
+- Make a card works at any stage, so check that the idea is Agreed first. From an idea without a milestone, the card has no milestone either.
 
 ## Formulas
 
-In the two button formulas, pick "This page" from the editor's suggestions. Typing it as plain text does not work.
+In buttons and their formulas, pick "This page" and its fields from the editor's suggestions. Typing it as plain text does not work.
 
 Next step on an idea:
 
@@ -246,7 +241,7 @@ lets(s, This page.Stage, ifs(s == "Prototype", "Plan", s == "Plan", "Build", s =
 What to do now, on an idea:
 
 ```
-if(prop("Stage") == "New", "Fill in the three questions, then press Next step", if(prop("Stage") == "Trying", "Try it and comment. When you both like it, press Next step", if(prop("Stage") == "Agreed", "Press Make a card, or choose the milestone it belongs to", "Set aside. Change Stage to New to pick it up again")))
+if(prop("Stage") == "New", "Fill in the three questions, then press Next step", if(prop("Stage") == "Trying", "Try it and comment. When you both like it, press Next step", if(prop("Stage") == "Agreed", if(empty(prop("Milestone")), "Choose the milestone it belongs to, or start one in 2. Prototype", "It is part of a milestone. Press Make a card when it is time to build"), "Set aside. Change Stage to New to pick it up again")))
 ```
 
 What to do now, on a milestone:
@@ -254,3 +249,5 @@ What to do now, on a milestone:
 ```
 if(prop("Stage") == "Prototype", "Try the prototype. When both people agree, press Next step", if(prop("Stage") == "Plan", "Split the items and make the cards, then press Next step", if(prop("Stage") == "Build", "Approve and merge pull requests until every card is Done, then press Next step", if(prop("Stage") == "Release", "Do the last checks and publish, then press Next step", if(prop("Stage") == "Review", "Write what we learned, then press Next step", "Finished. Start the next milestone")))))
 ```
+
+The two Go to formulas contain the addresses of the stage pages, so a copy needs its own addresses in them.
