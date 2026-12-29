@@ -22,4 +22,8 @@ Issues from people outside the project, and pull requests from forks, do not cha
 
 Without the secret, the workflow finishes with a warning and changes nothing.
 
-If a field or option it uses is renamed in Notion, update `.github/scripts/notion-sync.mjs` too.
+## Renaming a field
+
+If a field or option it uses is renamed in Notion, change the name in GitHub too. The part field and the names of the parts are settings in `.github/workflows/notion-sync.yml`. The other names are in `.github/scripts/notion-sync.mjs`.
+
+Rename it in Notion just before you open the pull request, when no other pull request is open. The runs of a pull request use the files from that pull request, so they already expect the new name.
