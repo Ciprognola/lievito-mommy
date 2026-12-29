@@ -45,6 +45,21 @@ The quick prototype helps people decide on one idea. The milestone's prototype j
 - `<part>-v0.1.1` marks a fix to one part.
 - `framework-v1.0` marks a version of these rules and templates.
 
+## Where things go
+Ask who may see it. If you are not sure, treat it as private and ask your person.
+
+| Place | What goes there | Who can see it |
+| --- | --- | --- |
+| GitHub | Code, rules, agreed plans, agreed prototypes, invented test data | Everyone, when the repository is public |
+| Notion | Ideas, plans, cards, decisions, research, and links to private files | Members of the workspace |
+| Google Drive | Personal files, photos, backups, large files, and anything that cannot be public | Only the people the folder is shared with |
+| None of them | Passwords, keys, tokens and recovery codes | Only their owner |
+
+- Notion links to a private file and does not hold a copy. Never put that link, or what the file says, in GitHub.
+- Work only in the project's own Drive folder, even if you can open other files.
+- Never change who can see a file or folder. People do that.
+- Someone else's personal files go in only when that person agrees.
+
 ## Safety
 - Never commit passwords, keys or tokens. Use GitHub secrets.
 - Do not put personal details in code, issues or test data.
