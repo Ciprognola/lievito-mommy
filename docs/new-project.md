@@ -70,9 +70,9 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
 ## 6. Check it with one tiny card
 Take one small, real item through the whole path. Each stage page says what to do and when to move on. Press Next step on the milestone at the end of each stage.
 
-1. On 1. Idea, press New idea, fill it in, and move it to Agreed.
-2. On 2. Prototype, press New milestone, and fill in the prototype and the plan.
-3. Press Make a card on the milestone, and open a GitHub issue with the card's link on its "Notion card" line.
+1. On 1. Idea, press New idea and write it in your own words. Tell Claude, who checks it, adds a quick prototype and suggests where it fits. **Person:** try it and press Next step to agree.
+2. On 2. Prototype, open the milestone that Claude linked the idea to. Agree its prototype, then its plan.
+3. On 3. Plan, check the card that Claude made, and open a GitHub issue with the card's link on its "Notion card" line.
 4. Open a pull request that says `Closes #` and the issue number. The card should move to Doing.
 5. **Person:** approve and merge. The card should move to Done.
 6. **Person:** publish the release. It should appear in the GitHub database.

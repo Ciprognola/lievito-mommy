@@ -6,7 +6,16 @@ These rules apply to every Claude and every person working in this repository. T
 - Read the current plan in `docs/milestones/`. Build only what it contains.
 - Work from one GitHub issue at a time. If there is no issue, ask your person.
 - If something is unclear or missing from the plan, ask. Do not fill the gap with a guess.
-- Put new ideas in a new issue. Do not add them to the current work.
+- Put new ideas in Notion, on 1. Idea. If you cannot reach Notion, open an issue. Do not add them to the current work.
+
+## When there is a new idea
+1. Check it: write what you understood, what already exists, and your open questions on the idea's page.
+2. Make a quick prototype of that one idea. It may be rough. Say what is real and what is only for show.
+3. Suggest where it fits: the milestone, why there, what it needs first and its size. Then set the idea to Trying.
+4. A person tries it and decides. Only a person sets an idea to Agreed or Not now.
+5. Once it is agreed, link it to the suggested milestone. Make a new milestone only after that yes.
+
+The quick prototype helps people decide on one idea. The milestone's prototype joins the agreed ideas, and both people agree on it before anyone writes code.
 
 ## Splitting a release between two Claudes
 - Every item has one area and a size (S, M or L) in the milestone plan, and one owner before anyone starts it. An area is a folder or feature that one Claude can change alone.
