@@ -15,7 +15,7 @@ This guide sets up another project with the same working framework. A person doe
    - `CLAUDE.md`
    - `.github/`
    - `docs/milestones/TEMPLATE.md`
-   - `docs/new-project.md`, `docs/notion-setup.md` and `docs/notion-sync.md`
+   - `docs/new-project.md`, `docs/notion-setup.md`, `docs/ask-claude-task.md` and `docs/notion-sync.md`
 3. Write a new `PROJECT.md` with the headings Project, People, Parts, Approval and Splitting work. Use the one here as an example.
 4. Write a new `README.md`, and make one folder for each part, plus `shared/` if the parts share anything.
 5. **Person:** merge the first pull request, which holds all of this.
@@ -34,6 +34,7 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
    | Press Make a card on an idea and on a milestone | The card lands in the new Cards, linked to that idea or milestone |
    | Look at each list or board inside a page | It shows the new project's database |
    | Open the Milestone field of an idea | It offers the new project's milestones |
+   | Press Ask Claude on an idea | Turn off the copied automation first. A copy may still start the old project's task, so make a new one with a new task and key |
    | Follow the Go to link on an idea and on a milestone | It opens the new project's page. Expect this to fail, because the addresses are written in the formulas |
    | Follow every link in the bar with the path | It opens the new project's pages |
    | Change a word in the bar on the new Home | The bar changes on the new pages, and not in the old project |
@@ -65,14 +66,14 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
 | Both people approve | 1 required approval, so each approves the other's |
 
 ## 5. Invite the other person
-**Person:** invite them to Notion as a member and to the repository as a collaborator. They connect their own Claude to both. Each Claude must be able to open Home and read `CLAUDE.md`.
+**Person:** invite them to Notion as a member and to the repository as a collaborator. They connect their own Claude to both, and set up their part of [Ask Claude](notion-setup.md#ask-claude). Each Claude must be able to open Home and read `CLAUDE.md`.
 
 ## 6. Check it with one tiny card
 Take one small, real item through the whole path. Each stage page says what to do and when to move on. Press Next step on the milestone at the end of each stage.
 
-1. On 1. Idea, press New idea, fill it in, and move it to Agreed.
-2. On 2. Prototype, press New milestone, and fill in the prototype and the plan.
-3. Press Make a card on the milestone, and open a GitHub issue with the card's link on its "Notion card" line.
+1. On 1. Idea, press New idea and write it in your own words. Press Ask Claude, and Claude checks it, adds a quick prototype and suggests where it fits. **Person:** try it and press Next step to agree.
+2. On 2. Prototype, open the milestone that Claude linked the idea to. Agree its prototype, then its plan.
+3. On 3. Plan, check the card that Claude made, and open a GitHub issue with the card's link on its "Notion card" line.
 4. Open a pull request that says `Closes #` and the issue number. The card should move to Doing.
 5. **Person:** approve and merge. The card should move to Done.
 6. **Person:** publish the release. It should appear in the GitHub database.
