@@ -69,12 +69,14 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
 **Person:** invite them to Notion as a member and to the repository as a collaborator. They connect their own Claude to both, and set up their part of [Ask Claude](notion-setup.md#ask-claude). Each Claude must be able to open Home and read `CLAUDE.md`.
 
 ## 6. Make a place for private files
-[CLAUDE.md](../CLAUDE.md#where-things-go) says what goes in GitHub, Notion and Google Drive. **Not tested yet.**
+[CLAUDE.md](../CLAUDE.md#where-things-go) says what goes in GitHub, Notion and Google Drive. One person tested the link from Notion on 2026-12-29. What a second person sees is not tested yet.
 
 1. **Person:** the project owner makes one Drive folder for the project and shares it with the other person by name. Keep general access on Restricted, never "Anyone with the link".
 2. **Person:** decide which Google account your Claude uses. [Claude's Drive connector](https://claude.com/docs/connectors/google/drive) can reach every file that account can open, not only the project's folder. A separate Google account for projects keeps your other files out of reach.
 3. **Person:** connect Google Drive in your own Claude with that account. Share the project's folder with it if needed.
-4. Put one harmless test file in the folder and paste its link on a Notion page. It should open for both people, and ask anyone else for access.
+4. **Person:** to link files from cards, press + in the Cards database and choose Google Drive File, then sign in with the project's Google account. This works on the Plus plan. The card shows the file's name, and a click opens it in Drive. Google's sign-in page says which files Notion may access, so read it before you agree. We don't know yet if that is every file in the account.
+5. Put one harmless test file in the folder and link it from a card. It should open for both people, and ask anyone else for access. Assume that everyone who can open the card sees the file's name.
+6. A Claude connected to Notion sees only the file's name and size there. To read the file, it needs its own person's Drive connector.
 
 ## 7. Check it with one tiny card
 Take one small, real item through the whole path. Each stage page says what to do and when to move on. Press Next step on the milestone at the end of each stage.

@@ -55,7 +55,7 @@ Ask who may see it. If you are not sure, treat it as private and ask your person
 | Google Drive | Personal files, photos, backups, large files, and anything that cannot be public | Only the people the folder is shared with |
 | None of them | Passwords, keys, tokens and recovery codes | Only their owner |
 
-- Notion links to a private file and does not hold a copy. Never put that link, or what the file says, in GitHub.
+- Notion links to a private file and does not hold a copy. It does keep the file's name, so keep private details out of file names. Never put that link, or what the file says, in GitHub.
 - Work only in the project's own Drive folder, even if you can open other files.
 - Never change who can see a file or folder. People do that.
 - Someone else's personal files go in only when that person agrees.
