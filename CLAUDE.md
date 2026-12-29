@@ -9,8 +9,10 @@ These rules apply to every Claude and every person working in this repository. T
 - Put new ideas in Notion, on 1. Idea. If you cannot reach Notion, open an issue. Do not add them to the current work.
 
 ## When there is a new idea
+Each idea is handled by the Claude of the person whose idea it is.
+
 1. Check it: write what you understood, what already exists, and your open questions on the idea's page.
-2. Make a quick prototype of that one idea. It may be rough. Say what is real and what is only for show.
+2. Make a quick prototype of that one idea. It may be rough, so a small and quick model is enough. Say what is real and what is only for show.
 3. Suggest where it fits: the milestone, why there, what it needs first and its size. Then set the idea to Trying.
 4. A person tries it and decides. Only a person sets an idea to Agreed or Not now.
 5. Once it is agreed, link it to the suggested milestone. Make a new milestone only after that yes.
