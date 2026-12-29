@@ -122,6 +122,8 @@ The fields are the form, so there is no page template.
 ### GitHub
 Filled in by the workflow. Nobody edits it by hand.
 
+Notion's own GitHub connection was tried on the Plus plan on 2026-12-29. Pasting a pull request link as a preview works, and shows its title and state. The GitHub Pull Requests field asks for a more expensive plan, so the workflow is what connects cards and pull requests.
+
 | Field | Type | Options |
 | --- | --- | --- |
 | Name* | Title | |
@@ -329,5 +331,13 @@ What to do now, on a milestone:
 ```
 if(prop("Stage") == "Prototype", "Try the prototype of the whole milestone. When both people agree, press Next step", if(prop("Stage") == "Plan", if(empty(prop("Cards")), "Claude: split the work and make the cards", "You: check the cards and who builds them, then press Next step"), if(prop("Stage") == "Build", "Approve and merge pull requests until every card is Done, then press Next step", if(prop("Stage") == "Release", "Do the last checks and publish, then press Next step", if(prop("Stage") == "Review", "Write what we learned, then press Next step", "Finished. Start the next milestone")))))
 ```
+
+Step, on a card. Replace the step names with the names in your own plan:
+
+```
+ifs(empty(prop("Version")), "No step yet", prop("Version") == "0.1", "0.1 First step", prop("Version") == "0.2", "0.2 Second step", prop("Version") == "1.0", "1.0 Stable", "After 1.0")
+```
+
+This is a shorter form of a formula that was tested, and has not been tried itself. If Cards also holds cards of other milestones, let the lists on the plan page show only the cards of this milestone.
 
 The two Go to formulas contain the addresses of the stage pages, so a copy needs its own addresses in them.
