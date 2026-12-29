@@ -258,7 +258,9 @@ Press New decision for each lesson or rule change.
 
 The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Not tested yet:** the parts below were started by hand and worked. Nobody has pressed the button with a key in place.
+**Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds.
+
+**Not tested yet:** the Agreed step, a comment on an idea inside a shared mockup, a change that starts from a saved source, the phone notification, and a second person's button.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
