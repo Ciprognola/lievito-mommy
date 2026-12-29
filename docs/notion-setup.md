@@ -35,12 +35,12 @@ Every stage page has the same parts, in this order:
 
 | Stage of the idea | Whose turn | What happens |
 | --- | --- | --- |
-| New | Claude | Checks the idea, adds a quick prototype, writes where it fits, then sets it to Trying |
-| Trying | A person | Tries it on 2. Prototype and reads where it fits. Next step means yes. For no, set Stage to Not now |
-| Agreed, without a milestone | Claude | Links it to the suggested milestone, or makes that milestone |
+| New | A person, then Claude | The person writes the idea and presses Ask Claude. Claude checks it, adds a quick prototype, writes where it fits, then sets it to Trying |
+| Trying | A person | Tries it on 2. Prototype and reads where it fits. Next step means yes. For changes, comment and press Ask Claude again. For no, set Stage to Not now |
+| Agreed, without a milestone | A person, then Claude | The person presses Ask Claude. Claude links it to the suggested milestone, or makes that milestone |
 | Agreed, with a milestone | Nobody | The milestone carries it from here |
 
-A person tells Claude that there is a new idea. Nothing starts Claude automatically.
+The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
 
 ### The bar
 One synced block that holds the path from Home to 6. Review, with a link to each page. The original is at the top of Home. Paste it as a synced copy at the top of every other page and of the idea and milestone templates, so that one change on Home reaches them all.
@@ -58,6 +58,9 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | Next step, Make a card | Button | See [Buttons](#buttons) |
 | What to do now | Formula | See [Formulas](#formulas) |
 | Where it fits | Text | Claude's suggestion for the milestone, and why |
+| Ask Claude | Button | See [Ask Claude](#ask-claude) |
+| Idea by | Person | Whose idea it is |
+| Claude | Select | Asked, Working, Finished. Empty means not asked |
 | Milestone | Relation | Milestones, two-way with its Ideas field |
 | Cards | Relation | Cards, two-way with its From idea field |
 | Go to | Formula | A link to 1. Idea. In Trying, to 2. Prototype. Once Agreed, to 3. Plan |
@@ -238,9 +241,10 @@ Press New decision for each lesson or rule change.
 
 | Button | Where | First action | Second action |
 | --- | --- | --- | --- |
-| New idea | 1. Idea | Add page to Ideas, with the template New idea | Open Page added |
+| New idea | 1. Idea | Add page to Ideas, with the template New idea. Idea by = Whoever clicked | Open Page added |
 | New milestone | 2. Prototype | Add page to Milestones, with the template New milestone | Open Page added |
 | New decision | 6. Review | Add page to Decisions and lessons. State = Open, Kind = Decision | Open Page added |
+| Ask Claude | Each idea | Edit property on This page: Claude = Asked | |
 | Make a card | Each milestone | Add page to Cards. For milestone = This page, Status = To do | Open Page added |
 | Make a card | Each idea | Add page to Cards. Name = This page's Name, Status = To do, From idea = This page, For milestone = This page's Milestone | Open Page added |
 | Next step | Each idea | Edit property on This page: Stage = the first formula below | |
@@ -248,7 +252,33 @@ Press New decision for each lesson or rule change.
 
 ### Limits
 - Next step only changes the stage. It does not check boxes, make cards or publish anything.
-- Make a card works at any stage, so check that the idea is Agreed first. Next step also moves an idea out of New, so leave that to Claude until the check is done. From an idea without a milestone, the card has no milestone either.
+- Make a card works at any stage, so check that the idea is Agreed first. Next step also moves an idea out of New, so do not press it before Claude has checked the idea. From an idea without a milestone, the card has no milestone either.
+
+## Ask Claude
+
+The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
+
+**Not tested yet:** the parts below were started by hand and worked. Nobody has pressed the button with a key in place.
+
+Each person needs access to Notion, the Notion connector in their Claude, and these three things:
+
+1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Tell it to use a small, quick model.
+2. **A view in Ideas** with the filter Idea by = that person.
+3. **An automation in Ideas** for that view. When Claude is set to Asked, it sends a webhook without any fields:
+   - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
+   - Header `anthropic-version`: `2023-06-01`
+   - Header `Authorization`: `Bearer ` and the task's key
+
+**The key:** only its owner creates it and pastes it, and only into that header. Never write it in a page, a file, the repository or a chat. It can only start that one task. Assume that anyone who can edit the Ideas database may be able to see it.
+
+| Stage of the idea | What Ask Claude does |
+| --- | --- |
+| New | Checks it, makes a quick prototype and suggests where it fits |
+| Trying | Changes the prototype after the comments |
+| Agreed, without a milestone | Links it to a milestone, or makes one |
+| Anything else | Nothing |
+
+**If an idea stays on Asked:** check that Idea by is filled in. If a request was refused, Notion pauses the automation and shows nothing on the idea. Fix the key, then turn the automation on again.
 
 ## Formulas
 
@@ -269,7 +299,7 @@ lets(s, This page.Stage, ifs(s == "Prototype", "Plan", s == "Plan", "Build", s =
 What to do now, on an idea:
 
 ```
-ifs(prop("Stage") == "New", "Claude: check it, make a quick prototype and suggest where it fits", prop("Stage") == "Trying", "You: try the prototype and read where it fits. If you both like it, press Next step", prop("Stage") == "Agreed" and empty(prop("Milestone")), "Claude: add it to a milestone, or start a new one", prop("Stage") == "Agreed", "It is part of a milestone. Follow it there", "Set aside. Press Next step to pick it up again")
+ifs(prop("Claude") == "Asked" and empty(prop("Idea by")), "You: fill in Idea by, then press Ask Claude again", prop("Claude") == "Asked", "Claude: asked, starting soon", prop("Claude") == "Working", "Claude: working on it", prop("Stage") == "New", "You: write the idea, then press Ask Claude", prop("Stage") == "Trying", "You: try the prototype and read where it fits. If you both like it, press Next step", prop("Stage") == "Agreed" and empty(prop("Milestone")), "You: press Ask Claude to add it to a milestone", prop("Stage") == "Agreed", "It is part of a milestone. Follow it there", "Set aside. Press Next step to pick it up again")
 ```
 
 What to do now, on a milestone:
