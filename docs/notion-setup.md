@@ -10,7 +10,7 @@ Work follows one path: Home, 1. Idea, 2. Prototype, 3. Plan, 4. Build, 5. Releas
 
 | Page | What it shows | Button |
 | --- | --- | --- |
-| Home | The six stages, the milestones that are not done, the ideas in New or Trying, and what the project is | |
+| Home | See [Home](#home) | New idea |
 | 1. Idea | Ideas by stage, with where each one fits | New idea |
 | 2. Prototype | Ideas in Trying, and milestones in Prototype | New milestone |
 | 3. Plan | Milestones in Plan, agreed ideas, and cards to do | |
@@ -18,8 +18,26 @@ Work follows one path: Home, 1. Idea, 2. Prototype, 3. Plan, 4. Build, 5. Releas
 | 5. Release | Milestones in Release, published releases, and release summaries | |
 | 6. Review | Milestones in Review, and decisions and lessons | New decision |
 | Library | How we work, Research, and the five full databases | |
+| The plan | See [The plan page](#the-plan-page). It sits inside the milestone's page | |
 
 The databases are Ideas, Milestones, Cards, GitHub, and Decisions and lessons.
+
+### Home
+Home answers three questions first: what are we making, where are we, and what is waiting for me. In this order:
+
+1. The product's clickable mockup, with a link to open it full screen, next to three short steps and the New idea button
+2. The plan: the current step, and a live bar for each step
+3. Ready for you to try: ideas in Trying, or where Claude is Asked or Working
+4. The bar with the path, the picture and Library
+5. The six stages, folded, with the milestones that are not done
+6. What the project is
+
+Put the most important part first in each row, because columns are expected to stack on a phone. The mockup is a synced block, so replacing the file on Home also updates its copies on other pages.
+
+### The plan page
+One page for the milestone that is being worked on. In this order: the current step, a live bar for each step, the cards that are left by step, the open decisions, then the card board and the overview prototype, both folded.
+
+The current step is one synced line, also shown on Home and on 3. Plan. Someone changes it by hand when a step is finished.
 
 ### The parts of a stage page
 Every stage page has the same parts, in this order:
@@ -43,7 +61,7 @@ Every stage page has the same parts, in this order:
 The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
 
 ### The bar
-One synced block that holds the path from Home to 6. Review, with a link to each page. The original is at the top of Home. Paste it as a synced copy at the top of every other page and of the idea and milestone templates, so that one change on Home reaches them all.
+One synced block that holds the path from Home to 6. Review, with a link to each page. The original is on Home. Paste it as a synced copy at the top of every other page and of the idea and milestone templates, so that one change on Home reaches them all.
 
 ## Databases
 
@@ -90,7 +108,8 @@ The fields are the form, so there is no page template.
 | Status* | Select | To do*, Doing*, Done* |
 | For milestone | Relation | Milestones, two-way with its Cards field |
 | From idea | Relation | Ideas, two-way with its Cards field |
-| Version* | Text | |
+| Version* | Text | The step of the plan, such as 0.3. Without it, the card shows under "No step yet" |
+| Step | Formula | Turns Version into the name of the step, for the lists on the plan page |
 | Part, or the name set in `PART_FIELD`* | Select | One option per part, and one for all parts* |
 | Type | Select | Feature, Enhancement, Bug, Setup |
 | Area | Text | |
@@ -258,9 +277,9 @@ Press New decision for each lesson or rule change.
 
 The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds.
+**Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds. An idea that went into the shared mockup took just over 2 minutes.
 
-**Not tested yet:** the Agreed step, a comment on an idea inside a shared mockup, a change that starts from a saved source, the phone notification, and a second person's button.
+**Not tested yet:** the Agreed step, a comment on an idea inside a shared mockup, taking an idea out of it, two runs at the same time, a change that starts from a saved source, the phone notification, and a second person's button.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
@@ -278,6 +297,7 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
 | New | Checks it, makes a quick prototype and suggests where it fits |
 | Trying | Changes the prototype after the comments |
 | Agreed, without a milestone | Links it to a milestone, or makes one |
+| Not now, with a shared mockup | Takes the idea out of the mockup |
 | Anything else | Nothing |
 
 **If an idea stays on Asked:** check that Idea by is filled in. If a request was refused, Notion pauses the automation and shows nothing on the idea. Fix the key, then turn the automation on again.
