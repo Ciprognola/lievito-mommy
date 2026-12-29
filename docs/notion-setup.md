@@ -262,8 +262,8 @@ The button only sets the idea's Claude field to Asked. The rest is set up once f
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
-1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Tell it to use a small, quick model.
-2. **A view in Ideas** with the filter Idea by = that person.
+1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
+2. **A view in Ideas** with the filter Idea by = that person. All tasks also share one view, "Waiting for Claude", with the filter Claude = Asked.
 3. **An automation in Ideas** for that view. When Claude is set to Asked, it sends a webhook without any fields:
    - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
    - Header `anthropic-version`: `2023-06-01`

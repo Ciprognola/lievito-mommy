@@ -15,7 +15,7 @@ This guide sets up another project with the same working framework. A person doe
    - `CLAUDE.md`
    - `.github/`
    - `docs/milestones/TEMPLATE.md`
-   - `docs/new-project.md`, `docs/notion-setup.md` and `docs/notion-sync.md`
+   - `docs/new-project.md`, `docs/notion-setup.md`, `docs/ask-claude-task.md` and `docs/notion-sync.md`
 3. Write a new `PROJECT.md` with the headings Project, People, Parts, Approval and Splitting work. Use the one here as an example.
 4. Write a new `README.md`, and make one folder for each part, plus `shared/` if the parts share anything.
 5. **Person:** merge the first pull request, which holds all of this.
