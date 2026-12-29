@@ -11,4 +11,6 @@ A tracker for two sourdough starters, Gianmaria and Gianmaria the second. It say
 
 Planning happens in Notion. Code, pull requests and releases happen here. The general working rules are in [CLAUDE.md](CLAUDE.md), and this project's own settings are in [PROJECT.md](PROJECT.md).
 
+To start another project with the same framework, follow [docs/new-project.md](docs/new-project.md).
+
 Status: setting up the working framework. No app code yet.
