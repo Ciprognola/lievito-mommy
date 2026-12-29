@@ -284,7 +284,7 @@ The button only sets the idea's Claude field to Asked. The rest is set up once f
 
 **Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds. An idea that went into the shared mockup took just over 2 minutes, and taking it out again took about one. These tests were done before the design moved into the idea's own page.
 
-**Not tested yet:** the design in the idea's own page, the Agreed step, two runs at the same time, a change that starts from a saved source, the phone notification, and a second person's button.
+**Not tested yet:** a new idea with its design in its own page, two runs at the same time, and a second person's button. The task's own phone notification did not arrive in a test, so don't count on it.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
