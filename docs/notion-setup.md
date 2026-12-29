@@ -166,7 +166,7 @@ Claude puts something to try here, and says what is real and what is only for sh
 
 ## You decide
 
-Comment on the prototype. Then press Next step to agree, or set Stage to Not now.
+Comment on the prototype. Then press Next step to agree, or set Stage to Not now. To let Claude change something, write a comment and press Ask Claude again.
 
 - [ ] Person A agrees
 - [ ] Person B agrees
