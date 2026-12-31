@@ -25,12 +25,13 @@ The databases are Ideas, Milestones, Cards, GitHub, and Decisions and lessons.
 ### Home
 Home answers three questions first: what are we making, where are we, and what is waiting for me. In this order:
 
-1. The product's clickable mockup, with a link to open it full screen, next to three short steps and the New idea button
-2. The plan: the current step, and a live bar for each step
-3. Ready for you to try: ideas in Trying, or where Claude is Asked or Working
-4. The bar with the path, the picture and Library
-5. The six stages, folded, with the milestones that are not done
-6. What the project is
+1. The bar with the path, and the picture
+2. One line on what the project is for
+3. You: three short steps and the New idea button, next to the product's clickable mockup with a link to open it full screen
+4. Ready for you to try: ideas that Claude has finished or is working on
+5. The plan: the current step, and a live bar for each step
+6. The six stages, folded, with the milestones that are not done
+7. What the project is
 
 Put the most important part first in each row, because columns are expected to stack on a phone. The mockup is a synced block, so replacing the file on Home also updates its copies on other pages.
 
@@ -204,7 +205,7 @@ Sets Stage to Prototype. Starts with the bar, then:
 
 ## 2. Prototype
 
-Claude joins the quick prototypes of the agreed ideas into one, and puts it here. Nobody writes code while the status is Draft.
+Claude joins the designs of the agreed ideas into one, and puts it here. Nobody writes code while the status is Draft.
 
 | Milestone | Version | Date | Real | Only for show | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -284,7 +285,7 @@ The button only sets the idea's Claude field to Asked. The rest is set up once f
 
 **Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds. An idea that went into the shared mockup took just over 2 minutes, and taking it out again took about one. These tests were done before the design moved into the idea's own page.
 
-**Not tested yet:** a new idea with its design in its own page, two runs at the same time, and a second person's button. The task's own phone notification did not arrive in a test, so don't count on it.
+**Not tested yet:** a new idea with its design in its own page, two runs at the same time, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
@@ -294,6 +295,8 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
    - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
    - Header `anthropic-version`: `2023-06-01`
    - Header `Authorization`: `Bearer ` and the task's key
+
+**A notification when Claude is done.** Set this up once for the whole project. In Ideas, open ⚡ and make an automation: when Claude is set to Finished, send a notification to the person in Idea by, with the text "Claude is done with your idea. Open it to decide." It can only be made in Notion itself. In a test on 2026-12-31 it arrived in Notion's Inbox. Whether it also shows on a phone is not confirmed yet.
 
 **The key:** only its owner creates it and pastes it, and only into that header. Never write it in a page, a file, the repository or a chat. It can only start that one task. Assume that anyone who can edit the Ideas database may be able to see it.
 

@@ -25,7 +25,7 @@ There are two ways. Use the copy, which took less than a minute in our test. If 
 
 ### Copy the pages
 1. Duplicate the old project's Home page and rename the copy. A Claude connected to Notion can do this, or a person can choose Duplicate in the page's menu. Wait until the copy is filled. For some seconds, parts of it look missing.
-2. **Do this first:** open ⚡ in the copied Ideas database, and pause every automation there. The copied Ask Claude automation arrives switched on, and could start the old project's Claude. Never use it again. [Make a new one](notion-setup.md#ask-claude) with a new task and key, then delete the copied one.
+2. **Do this first:** open ⚡ in the copied Ideas database, and pause every automation there. The copied Ask Claude automation arrives switched on, and could start the old project's Claude. Never use that one again. [Make a new one](notion-setup.md#ask-claude) with a new task and key, then delete the copied one. You can switch the notification automation back on.
 3. Put the new addresses in the two [Go to formulas](notion-setup.md#formulas). In the copy they still open the old project.
 4. **Check what the copy points to before you delete anything.** Deleting a row that belongs to the old project would delete the old project's work.
 
