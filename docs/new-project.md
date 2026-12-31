@@ -2,7 +2,7 @@
 
 This guide sets up another project with the same working framework. A person does the steps marked **Person**. A Claude can do the rest when a person asks for it.
 
-**Tested on 2026-12-31:** copying the Notion pages, and setting up the files with three invented parts. **Not tested yet:** a second real repository, and the guide from start to finish. Write down everything that goes wrong, so the guide can be corrected.
+**Tested on 2026-12-31:** copying the Notion pages in an older structure, and setting up the files with three invented parts. **Not tested yet:** a second real repository, and the guide from start to finish. Write down everything that goes wrong, so the guide can be corrected.
 
 ## Before you start
 - A Notion workspace on the Plus plan or higher. Everyone who connects a Claude must be a member, because guests cannot.
@@ -34,7 +34,7 @@ There are two ways. Use the copy, which took less than a minute in our test. If 
    | Open each database from the copied Home | Its path at the top shows the new Home | Worked |
    | Press New idea, New milestone and New decision | The new page lands in the new project's database | Worked |
    | Press Make a card on an idea and on a milestone | The card lands in the new Cards, linked to that idea or milestone | Worked |
-   | Press Next step on an idea and on a milestone | Only the copy moves on | Worked |
+   | Press Approve on an idea and Next step on a milestone | Only the copy moves on | Next step worked. Approve is not tested in a copy yet |
    | Look at each list or board inside a page | It shows the new project's database | Worked |
    | Open the Milestone field of an idea | It offers the new project's milestones | Worked |
    | Follow Go to on an idea and on a milestone | It opens the new project's page | Failed until step 3 was done |
@@ -45,7 +45,9 @@ There are two ways. Use the copy, which took less than a minute in our test. If 
 6. Only then, empty the copied databases, and move the test pages to the trash. Leave the idea and milestone templates in place. Keep the milestone that holds the plan page (Road to 1.0) and rename it, because deleting it would delete the plan page too.
 7. Replace what still names the old project:
    - The facts, the repository link and the prototype on Home.
-   - The repository link on 5. Release and How we work, and in the description of the GitHub database.
+   - The workspace pages: make one for each part, and set the Part filter in its lists and the Part in its New idea button.
+   - The names of people and parts in the formulas of Ideas and Milestones.
+   - The repository link on How we work, and in the description of the GitHub database.
    - The pictures and icons that show the old product.
    - What Home and the New idea template call the product, such as "the app". The instructions of the Ask Claude task use the same words, so change both together.
    - The step names in the description of the Cards database, and on the plan page.
@@ -99,15 +101,15 @@ On a private repository, the update to Notion also uses the computing time that 
 6. A Claude connected to Notion sees only the file's name and size there. To read the file, it needs its own person's Drive connector.
 
 ## 7. Check it with one tiny card
-Take one small, real item through the whole path. Each stage page says what to do and when to move on. Press Next step on the milestone at the end of each stage.
+Take one small, real item through the whole path. The field What to do now, on every idea and milestone, says what comes next.
 
-1. On 1. Idea, press New idea and write it in your own words. Press Ask Claude, and Claude checks it, adds a picture of the design and suggests where it fits. **Person:** press Next step to approve it, then Ask Claude again.
-2. On 2. Prototype, open the milestone that Claude linked the idea to. Agree its prototype, then its plan.
-3. On 3. Plan, check the card that Claude made, and open a GitHub issue with the card's link on its "Notion card" line.
+1. In the workspace of a part, press New idea and write it in your own words. Press Ask Claude, and Claude checks it, adds a picture of the design and suggests where it fits. **Person:** press Approve. Claude goes on by itself and links the idea to its milestone.
+2. Open that milestone. Agree its prototype, then its plan, and press Next step after each.
+3. On the idea, press Make a card. Check its Part and fill in Version, then open a GitHub issue with the card's link on its "Notion card" line.
 4. Open a pull request that says `Closes #` and the issue number. The card should move to Doing.
-5. **Person:** approve and merge. The card should move to Done.
+5. **Person:** approve and merge. The card should move to Done, and the idea to Check. Try the result, then press Approve on the idea.
 6. **Person:** publish the release. It should appear in the GitHub database.
-7. Fill in the review on the milestone's page. On 6. Review, press New decision for anything to change.
+7. Fill in the review on the milestone's page. Add a decision for anything to change.
 
 The project is ready when every step worked without a repair. Correct this guide where it did not.
 
