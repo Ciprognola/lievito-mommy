@@ -12,12 +12,12 @@ These rules apply to every Claude and every person working in this repository. T
 A person presses Ask Claude on the idea, or tells Claude in a chat. The Claude of the person whose idea it is does the work.
 
 1. Check it: write what you understood, what already exists, and your open questions on the idea's page. Never change the person's own words or write as if you were them. Never invent a fact: ask instead.
-2. Make a quick prototype of that one idea. It may be rough, so a small and quick model is enough. Say what is real and what is only for show.
+2. Show the design of that one idea as a picture on its own page. It is only something to look at, so write no code and leave the product's mockup as it is. A small and quick model is enough.
 3. Suggest where it fits: the milestone, why there, what it needs first and its size. Then set the idea to Trying.
-4. A person tries it and decides. Only a person sets an idea to Agreed or Not now.
-5. When asked again after that yes, link it to the suggested milestone. Make a new milestone only then.
+4. A person looks at it and decides: approve, change or reject. Only a person sets an idea to Agreed or Not now.
+5. When asked again after that yes, design it properly and add it to the product's mockup. Then link it to the suggested milestone. Make a new milestone only then.
 
-The quick prototype helps people decide on one idea. The milestone's prototype joins the agreed ideas, and both people agree on it before anyone writes code.
+The picture helps people decide on one idea. The milestone's prototype joins the agreed ideas, and both people agree on it before anyone writes code.
 
 ## Splitting a release between two Claudes
 - Every item has one area and a size (S, M or L) in the milestone plan, and one owner before anyone starts it. An area is a folder or feature that one Claude can change alone.

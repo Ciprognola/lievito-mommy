@@ -53,9 +53,9 @@ Every stage page has the same parts, in this order:
 
 | Stage of the idea | Whose turn | What happens |
 | --- | --- | --- |
-| New | A person, then Claude | The person writes the idea and presses Ask Claude. Claude checks it, adds a quick prototype, writes where it fits, then sets it to Trying |
-| Trying | A person | Tries it on 2. Prototype and reads where it fits. Next step means yes. For changes, comment and press Ask Claude again. For no, set Stage to Not now |
-| Agreed, without a milestone | A person, then Claude | The person presses Ask Claude. Claude links it to the suggested milestone, or makes that milestone |
+| New | A person, then Claude | The person writes the idea and presses Ask Claude. Claude checks it, puts one to three pictures of the design on the idea's page, writes where it fits, then sets it to Trying |
+| Trying | A person | Looks at the design on the idea's page. Approve: press Next step, then Ask Claude. Change: comment, then press Ask Claude. Reject: set Stage to Not now |
+| Agreed, without a milestone | A person, then Claude | The person presses Ask Claude. Claude designs it properly, adds it to the product's mockup, and links it to the suggested milestone, or makes that milestone |
 | Agreed, with a milestone | Nobody | The milestone carries it from here |
 
 The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
@@ -164,6 +164,19 @@ Write it in your own words. One sentence is enough. Claude fills in the rest and
 
 **How do we know it worked?**
 
+## The design
+
+Claude puts a picture of the design here. It is only something to look at.
+
+## You decide
+
+- **Approve:** press Next step at the top, then Ask Claude. Claude then designs it properly and adds it to the mockup on Home.
+- **Change:** write a comment and press Ask Claude.
+- **Reject:** set Stage at the top to Not now.
+
+- [ ] Person A agrees
+- [ ] Person B agrees
+
 ## Claude's check
 
 **What I understood:**
@@ -171,10 +184,6 @@ Write it in your own words. One sentence is enough. Claude fills in the rest and
 **What we already have:**
 
 **Open questions:**
-
-## Quick prototype
-
-Claude puts something to try here, and says what is real and what is only for show.
 
 ## Where it fits
 
@@ -185,13 +194,6 @@ Claude puts something to try here, and says what is real and what is only for sh
 **What it needs first:**
 
 **Size:** S, M or L
-
-## You decide
-
-Comment on the prototype. Then press Next step to agree, or set Stage to Not now. To let Claude change something, write a comment and press Ask Claude again.
-
-- [ ] Person A agrees
-- [ ] Person B agrees
 ```
 
 ### New milestone
@@ -280,9 +282,9 @@ Press New decision for each lesson or rule change.
 
 The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds. An idea that went into the shared mockup took just over 2 minutes.
+**Tested on 2026-12-29:** a press started Claude within seconds and a new idea was finished after 73 seconds. A change after a comment took 83 seconds. An idea that went into the shared mockup took just over 2 minutes, and taking it out again took about one. These tests were done before the design moved into the idea's own page.
 
-**Not tested yet:** the Agreed step, a comment on an idea inside a shared mockup, taking an idea out of it, two runs at the same time, a change that starts from a saved source, the phone notification, and a second person's button.
+**Not tested yet:** a new idea with its design in its own page, two runs at the same time, and a second person's button. The task's own phone notification did not arrive in a test, so don't count on it.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
@@ -297,9 +299,9 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
 
 | Stage of the idea | What Ask Claude does |
 | --- | --- |
-| New | Checks it, makes a quick prototype and suggests where it fits |
-| Trying | Changes the prototype after the comments |
-| Agreed, without a milestone | Links it to a milestone, or makes one |
+| New | Checks it, draws the design as a picture in the idea and suggests where it fits |
+| Trying | Changes the design after the comments |
+| Agreed | Adds it to the product's mockup, then links it to a milestone, or makes one |
 | Not now, with a shared mockup | Takes the idea out of the mockup |
 | Anything else | Nothing |
 
@@ -324,7 +326,7 @@ lets(s, This page.Stage, ifs(s == "Prototype", "Plan", s == "Plan", "Build", s =
 What to do now, on an idea:
 
 ```
-ifs(prop("Claude") == "Asked" and empty(prop("Idea by")), "You: fill in Idea by, then press Ask Claude again", prop("Claude") == "Asked", "Claude: asked, starting soon", prop("Claude") == "Working", "Claude: working on it", prop("Stage") == "New", "You: write the idea, then press Ask Claude", prop("Stage") == "Trying", "You: try the prototype and read where it fits. If you both like it, press Next step", prop("Stage") == "Agreed" and empty(prop("Milestone")), "You: press Ask Claude to add it to a milestone", prop("Stage") == "Agreed", "It is part of a milestone. Follow it there", "Set aside. Press Next step to pick it up again")
+ifs(prop("Claude") == "Asked" and empty(prop("Idea by")), "You: fill in Idea by, then press Ask Claude again", prop("Claude") == "Asked", "Claude: asked, starting soon", prop("Claude") == "Working", "Claude: working on it", prop("Stage") == "New", "You: write the idea, then press Ask Claude", prop("Stage") == "Trying", "You: look at the design. Approve: press Next step. Reject: set Stage to Not now", prop("Stage") == "Agreed" and empty(prop("Milestone")), "You: press Ask Claude to add it to the mockup and a milestone", prop("Stage") == "Agreed", "It is part of a milestone. Follow it there", "Set aside. Press Next step to pick it up again")
 ```
 
 What to do now, on a milestone:
