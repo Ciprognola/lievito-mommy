@@ -12,7 +12,7 @@ const {
 // Branch and tag prefix of each part of the project, with its option name in Notion.
 const PARTS = JSON.parse(process.env.PARTS ?? '{}');
 
-// The repository is public, so only issues from people who work on it may change cards.
+// Anyone can open an issue in a public repository, so only issues from people who work on it may change cards.
 const TRUSTED = ['OWNER', 'MEMBER', 'COLLABORATOR'];
 
 async function notion(method, path, body) {
@@ -116,8 +116,9 @@ async function syncPullRequest(pr) {
 }
 
 async function syncRelease(release) {
-  const prefix = Object.keys(PARTS).find((key) => release.tag_name.startsWith(`${key}-`));
-  const version = release.tag_name.slice(prefix ? prefix.length + 1 : 0).replace(/^v/, '');
+  const prefix = Object.keys(PARTS).find((key) => release.tag_name.startsWith(`${key}-v`));
+  // The number at the end of tags such as v0.1.0, android-v0.1.1 and framework-v1.0.
+  const version = release.tag_name.replace(/^(?:.*-)?v(?=\d)/, '');
   await saveGitHubEntry(release.html_url, {
     Name: { title: text(release.name || release.tag_name) },
     Kind: { select: { name: 'Release' } },
