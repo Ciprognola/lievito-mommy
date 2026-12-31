@@ -2,7 +2,7 @@
 
 This guide sets up another project with the same working framework. A person does the steps marked **Person**. A Claude can do the rest when a person asks for it.
 
-**Tested on 2026-12-31:** copying the Notion pages in an older structure, and setting up the files with three invented parts. **Not tested yet:** a second real repository, and the guide from start to finish. Write down everything that goes wrong, so the guide can be corrected.
+**Tested on 2026-12-31:** copying the Notion pages and renaming one part, and setting up the files with three invented parts. Emptying a copy was tested with an earlier structure. **Not tested yet:** a second real repository, a third workspace in Notion, and the guide from start to finish. Write down everything that goes wrong, so the guide can be corrected.
 
 ## Before you start
 - A Notion workspace on the Plus plan or higher. Everyone who connects a Claude must be a member, because guests cannot.
@@ -24,35 +24,42 @@ This guide sets up another project with the same working framework. A person doe
 There are two ways. Use the copy, which took less than a minute in our test. If too much of it is broken, build the pages from [notion-setup.md](notion-setup.md).
 
 ### Copy the pages
-1. Duplicate the old project's Home page and rename the copy. A Claude connected to Notion can do this, or a person can choose Duplicate in the page's menu. Wait until the copy is filled. For some seconds, parts of it look missing.
-2. **Do this first:** open ⚡ in the copied Ideas database, and pause every automation there. The copied Ask Claude automation arrives switched on, and could start the old project's Claude. Never use that one again. [Make a new one](notion-setup.md#ask-claude) with a new task and key, then delete the copied one. You can switch the notification automation back on.
-3. Put the new addresses in the two [Go to formulas](notion-setup.md#formulas). In the copy they still open the old project.
-4. **Check what the copy points to before you delete anything.** Deleting a row that belongs to the old project would delete the old project's work.
+Do these in this order.
+
+1. **Copy.** Duplicate the old project's Home page and rename the copy. A Claude connected to Notion can do this, or a person can choose Duplicate in the page's menu. Wait until the copy is filled. For some seconds, parts of it look missing.
+2. **Pause the automations.** Open ⚡ in the copied Ideas database, and pause both automations before anyone presses a button. They arrive switched on. Approve and Ask Claude would start the old project's Claude.
+3. **Rename the parts.** In Notion itself, rename the options of the Part field in Ideas, Cards and GitHub. Use exactly the same names in all three, or Make a card leaves Part empty without a warning. Don't let a Claude rename them through the connector, because the pages then lose their Part. For another part, add an option in all three.
+4. **Correct the formulas.** They keep the old names and addresses, and show no error. See [Formulas](notion-setup.md#formulas).
+
+   | Formula | What to replace | What goes wrong otherwise |
+   | --- | --- | --- |
+   | Waiting for, in Ideas | The parts and the people | It names the wrong person |
+   | Go to, in Ideas and Milestones | The parts and the addresses | It opens the old project or Home |
+   | The progress of each part, in Milestones | The part | It says "No cards yet" |
+   | Step, in Cards | The step names | Cards show under the old steps |
+
+5. **Check the copy before you delete anything.** Deleting a row that belongs to the old project would delete the old project's work.
 
    | Check | Good when | Our test |
    | --- | --- | --- |
    | Open each database from the copied Home | Its path at the top shows the new Home | Worked |
-   | Press New idea, New milestone and New decision | The new page lands in the new project's database | Worked |
-   | Press Make a card on an idea and on a milestone | The card lands in the new Cards, linked to that idea or milestone | Worked |
-   | Press Approve on an idea and Next step on a milestone | Only the copy moves on | Next step worked. Approve is not tested in a copy yet |
-   | Look at each list or board inside a page | It shows the new project's database | Worked |
-   | Open the Milestone field of an idea | It offers the new project's milestones | Worked |
-   | Follow Go to on an idea and on a milestone | It opens the new project's page | Failed until step 3 was done |
-   | Follow every link in the bar with the path | It opens the new project's pages | Not tested |
-   | Change a word in the bar on the new Home | The bar changes on the new pages, and not in the old project | Not tested for the bar. The line with the current step, which is shared in the same way, stayed separate |
+   | Look at the lists on Home and in each workspace | They show the new project's databases | Worked on Home and in one workspace |
+   | Follow the links in the bar | They open the new project's pages | Worked |
+   | Press New shared idea, and New idea in each workspace | The page lands in the new Ideas, with its Part filled in | Worked |
+   | Press Approve on an idea at Decide, and Next step on a milestone | Only the copy moves on | Worked |
+   | Press Make a card on that idea | The card lands in the new Cards, with its idea, milestone and Part | Worked |
+   | Follow Go to on an idea and on a milestone | It opens the new project's page | Worked after step 4 |
 
-5. Repair what failed, using [notion-setup.md](notion-setup.md). A person repairs the buttons in Notion.
-6. Only then, empty the copied databases, and move the test pages to the trash. Leave the idea and milestone templates in place. Keep the milestone that holds the plan page (Road to 1.0) and rename it, because deleting it would delete the plan page too.
-7. Replace what still names the old project:
-   - The facts, the repository link and the prototype on Home.
-   - The workspace pages: make one for each part, and set the Part filter in its lists and the Part in its New idea button.
-   - The names of people and parts in the formulas of Ideas and Milestones.
-   - The repository link on How we work, and in the description of the GitHub database.
-   - The pictures and icons that show the old product.
+6. **Replace what still names the old project:**
+   - The names, headings and pictures of the workspace pages. For another part, duplicate a workspace, and change the filters of its lists and the Part in its New idea button.
+   - The people in the Owner field, in the lists that show who is waited for, and in the view of Ideas that is named after a person.
+   - The facts, the repository link and the mockup on Home and How we work, and the descriptions of the databases.
    - What Home and the New idea template call the product, such as "the app". The instructions of the Ask Claude task use the same words, so change both together.
-   - The step names in the description of the Cards database, and on the plan page.
-   - The options of the Part and Owner fields, and the view of Ideas that is named after a person.
-   - Pages that belong only to the old project, such as its research and the pages about its parts.
+   - Pages that belong only to the old project, such as its research.
+7. **Empty the copied databases,** and move old pages to the trash. Keep both page templates and the empty milestones. If a milestone holds a plan page, keep and rename it, because deleting it would delete that page too.
+8. Repair what failed, using [notion-setup.md](notion-setup.md). A person repairs the buttons in Notion.
+9. Connect GitHub, as in part 3 below.
+10. [Set up Ask Claude](notion-setup.md#ask-claude) with a new task and key for each person, and delete the copied Ask Claude automation. Then switch the notification automation on.
 
 ## 3. Connect GitHub to Notion
 1. **Person:** follow the setup in [notion-sync.md](notion-sync.md). Make a new connection for this project, give it only the new Home page, and save its token as a repository secret. Never reuse or paste a token.

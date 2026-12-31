@@ -4,7 +4,7 @@ This is what the Notion workspace is made of. Use it to repair a copy or to buil
 
 A Claude connected to Notion can make everything here except the buttons and the automations. Those are made in Notion itself, by a person or by a Claude using that person's browser. Replacing the whole text of a page that has buttons can remove them, so change only the part that needs it.
 
-**The names here are general.** Part A and Part B stand for the project's parts, and Person A and Person B for the people who own them. Replace them with your own names, also in the formulas. A project with more parts adds one workspace, one option and one line in the formulas for each.
+**The names here are general.** Part A and Part B stand for the project's parts, and Person A and Person B for the people who own them. Replace them with your own names, also in the formulas. A project with more parts adds one workspace, one option and one line in the formulas for each. The formulas use "Both" for the option for all parts.
 
 ## Pages
 
