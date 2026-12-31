@@ -39,13 +39,14 @@ There are two ways. Use the copy, which took less than a minute in our test. If 
    | Open the Milestone field of an idea | It offers the new project's milestones | Worked |
    | Follow Go to on an idea and on a milestone | It opens the new project's page | Failed until step 3 was done |
    | Follow every link in the bar with the path | It opens the new project's pages | Not tested |
-   | Change a word in the bar on the new Home | The bar changes on the new pages, and not in the old project | Not tested |
+   | Change a word in the bar on the new Home | The bar changes on the new pages, and not in the old project | Not tested for the bar. The line with the current step, which is shared in the same way, stayed separate |
 
 5. Repair what failed, using [notion-setup.md](notion-setup.md). A person repairs the buttons in Notion.
-6. Only then, empty the copied databases, and delete the test pages. Leave the idea and milestone templates in place.
+6. Only then, empty the copied databases, and move the test pages to the trash. Leave the idea and milestone templates in place. Keep the milestone that holds the plan page (Road to 1.0) and rename it, because deleting it would delete the plan page too.
 7. Replace what still names the old project:
    - The facts, the repository link and the prototype on Home.
    - The repository link on 5. Release and How we work, and in the description of the GitHub database.
+   - The pictures and icons that show the old product.
    - The step names in the description of the Cards database, and on the plan page.
    - The options of the Part and Owner fields, and the view of Ideas that is named after a person.
    - Pages that belong only to the old project, such as its research and the pages about its parts.

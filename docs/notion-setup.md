@@ -341,7 +341,7 @@ Step, on a card. Replace the step names with the names in your own plan:
 ifs(empty(prop("Version")), "No step yet", prop("Version") == "0.1", "0.1 First step", prop("Version") == "0.2", "0.2 Second step", prop("Version") == "1.0", "1.0 Stable", "After 1.0")
 ```
 
-This is a shorter form of a formula that was tested, and has not been tried itself. If Cards also holds cards of other milestones, let the lists on the plan page show only the cards of this milestone.
+Add one line for every step in your plan. A version that the formula doesn't name shows under "After 1.0". This formula was tested in a copy on 2026-12-31. If Cards also holds cards of other milestones, let the lists on the plan page show only the cards of this milestone.
 
 Go to, on an idea and on a milestone. Replace each `<address of …>` with the address of that page in your own project. A copied project needs this too, because its formulas still open the old pages.
 
