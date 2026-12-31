@@ -15,7 +15,7 @@ This guide sets up another project with the same working framework. A person doe
    - `CLAUDE.md`
    - `.github/`
    - `docs/milestones/TEMPLATE.md`
-   - `docs/new-project.md`, `docs/notion-setup.md`, `docs/ask-claude-task.md` and `docs/notion-sync.md`
+   - `docs/new-project.md`, `docs/notion-setup.md`, `docs/ask-claude-task.md`, `docs/join-a-project.md` and `docs/notion-sync.md`
 3. Write a new `PROJECT.md` with the headings Project, People, Parts, Approval and Splitting work. Use the one here as an example.
 4. Write a new `README.md`, and make one folder for each part, plus `shared/` if the parts share anything.
 5. **Person:** merge the first pull request, which holds all of this.
@@ -77,7 +77,7 @@ The ruleset above works on a private repository only with a paid plan. Choose be
 On a private repository, the update to Notion also uses the computing time that GitHub includes each month. On a public one it is free.
 
 ## 5. Invite the other person
-**Person:** invite them to Notion as a member and to the repository as a collaborator. They connect their own Claude to both, and set up their part of [Ask Claude](notion-setup.md#ask-claude). Each Claude must be able to open Home and read `CLAUDE.md`.
+**Person:** invite them to Notion as a member and to the repository as a collaborator. Then follow [join-a-project.md](join-a-project.md) together.
 
 ## 6. Make a place for private files
 [CLAUDE.md](../CLAUDE.md#where-things-go) says what goes in GitHub, Notion and Google Drive. One person tested the link from Notion on 2026-12-29. What a second person sees is not tested yet.
