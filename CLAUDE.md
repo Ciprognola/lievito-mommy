@@ -32,13 +32,14 @@ The picture helps people decide on one idea. The milestone's prototype joins the
 - Use one issue, one branch and one pull request.
 - Every pull request targets `main`. One that targets another branch shows as merged without reaching `main`.
 - Name branches `<part>/<issue>-<short-name>`, with a part from `PROJECT.md`, or `docs/...`.
-- Open pull requests as drafts and fill in the template. Say what you tested and what you did not.
+- Open pull requests as drafts and fill in the template. Say what you tested and what you did not. Mark one as ready only when nothing is left to do but approve it.
 - Do not mix changes to two parts in one pull request.
 - Changes to shared work or to these rules get their own pull request, because they affect everyone.
 - The other Claude reviews your pull request where it can. Its review is advice, not approval.
 - `PROJECT.md` says which person approves.
 - Never merge, approve, publish a release or push to `main`. People do that.
 - Never skip or weaken a test to make a check pass.
+- Say that something is finished only after you checked the result. If a step failed or was skipped, say that first.
 
 ## Versions
 - `v0.1.0` marks a milestone and is released when every part is ready.
@@ -55,6 +56,7 @@ Ask who may see it. If you are not sure, treat it as private and ask your person
 | Google Drive | Personal files, photos, backups, large files, and anything that cannot be public | Only the people the folder is shared with |
 | None of them | Passwords, keys, tokens and recovery codes | Only their owner |
 
+- When a prototype goes to GitHub, replace real names with general ones first.
 - Notion links to a private file and does not hold a copy. It does keep the file's name, so keep private details out of file names. Never put that link, or what the file says, in GitHub.
 - Work only in the project's own Drive folder, even if you can open other files.
 - Never change who can see a file or folder. People do that.
