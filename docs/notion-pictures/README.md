@@ -10,4 +10,4 @@ A Claude can only put a picture on a Notion page, or set an icon, from an image 
 
 - Files that start with `own-` show this project's product. A new project replaces them.
 - The other files are general and can stay.
-- Notion links the icons, the strips and some of the tiles to a fixed commit on `main` or on this branch, so moving a file later does not break them. The other tiles are copied into Notion.
+- Notion links the icons, the strips and some of the tiles to a fixed commit, so moving a file later does not break them. The other tiles are copied into Notion.
