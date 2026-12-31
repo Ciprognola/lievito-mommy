@@ -7,10 +7,10 @@ This guide sets up another project with the same working framework. A person doe
 ## Before you start
 - A Notion workspace on the Plus plan or higher. Everyone who connects a Claude must be a member, because guests cannot.
 - A GitHub account for each person.
-- Two answers: what the project's parts are, such as an app and a website, and who approves pull requests.
+- Two answers: what the project's parts are, and who approves pull requests. There can be any number of parts, such as an app, a website and a device. Write down which part needs which.
 
 ## 1. Create the repository
-1. **Person:** create an empty repository with a README. Make it public if you use GitHub's free plan, because branch rules on private repositories need a paid one. Anyone can read a public repository.
+1. **Person:** create an empty repository with a README. Make it public if you use GitHub's free plan, because branch rules on private repositories need a paid one. Anyone can read a public repository. Choose private if the product holds personal data or must stay secret, and see [Private repositories](#private-repositories).
 2. Copy these files from this repository, without changing them. A Claude puts them in a first pull request:
    - `CLAUDE.md`
    - `.github/`
@@ -65,6 +65,17 @@ There are two ways. Try the copy first. If too much of it is broken, build the p
 | One person approves everything | 0 required approvals, because people cannot approve their own pull requests. Once a second person joins, add a second ruleset with only Restrict updates, and let only the repository admin bypass it. In one ruleset, the bypass would also skip the pull request rule. |
 | Both people approve | 1 required approval, so each approves the other's |
 
+### Private repositories
+The ruleset above works on a private repository only with a paid plan. Choose before you start:
+
+| Choice | What protects `main` | Cost |
+| --- | --- | --- |
+| GitHub Free | Only the rule in `CLAUDE.md`. GitHub does not enforce it | None |
+| GitHub Pro for the repository's owner | [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) | One paid account |
+| GitHub Team, with an organization | Rulesets. The repository belongs to the organization | [Per person](https://github.com/pricing) |
+
+On a private repository, the update to Notion also uses the computing time that GitHub includes each month. On a public one it is free.
+
 ## 5. Invite the other person
 **Person:** invite them to Notion as a member and to the repository as a collaborator. They connect their own Claude to both, and set up their part of [Ask Claude](notion-setup.md#ask-claude). Each Claude must be able to open Home and read `CLAUDE.md`.
 
@@ -90,3 +101,8 @@ Take one small, real item through the whole path. Each stage page says what to d
 7. Fill in the review on the milestone's page. On 6. Review, press New decision for anything to change.
 
 The project is ready when every step worked without a repair. Correct this guide where it did not.
+
+## For a bigger project
+- **Parts that need each other:** make a card for the shared work first, and fill in Needs first on every card that waits for it.
+- **Different kinds of users:** a milestone's prototype can be more than one file. Make one for each kind of user, and show the steps that person takes from start to finish.
+- **Planning by quarter:** give each milestone a release date, and group the milestones by quarter in a view. Show the prototype or the result to the people who use it before the release.
