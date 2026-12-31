@@ -341,6 +341,14 @@ Step, on a card. Replace the step names with the names in your own plan:
 ifs(empty(prop("Version")), "No step yet", prop("Version") == "0.1", "0.1 First step", prop("Version") == "0.2", "0.2 Second step", prop("Version") == "1.0", "1.0 Stable", "After 1.0")
 ```
 
-This is a shorter form of a formula that was tested, and has not been tried itself. If Cards also holds cards of other milestones, let the lists on the plan page show only the cards of this milestone.
+Add one line for every step in your plan. A version that the formula doesn't name shows under "After 1.0". This formula was tested in a copy on 2026-12-31. If Cards also holds cards of other milestones, let the lists on the plan page show only the cards of this milestone.
 
-The two Go to formulas contain the addresses of the stage pages, so a copy needs its own addresses in them.
+Go to, on an idea and on a milestone. Replace each `<address of …>` with the address of that page in your own project. A copied project needs this too, because its formulas still open the old pages.
+
+```
+ifs(prop("Stage") == "Trying", link("Open 2. Prototype", "<address of 2. Prototype>"), prop("Stage") == "Agreed", link("Open 3. Plan", "<address of 3. Plan>"), link("Open 1. Idea", "<address of 1. Idea>"))
+```
+
+```
+ifs(prop("Stage") == "Prototype", link("Open 2. Prototype", "<address of 2. Prototype>"), prop("Stage") == "Plan", link("Open 3. Plan", "<address of 3. Plan>"), prop("Stage") == "Build", link("Open 4. Build", "<address of 4. Build>"), prop("Stage") == "Release", link("Open 5. Release", "<address of 5. Release>"), prop("Stage") == "Review", link("Open 6. Review", "<address of 6. Review>"), link("Start again at 1. Idea", "<address of 1. Idea>"))
+```
