@@ -47,6 +47,7 @@ There are two ways. Use the copy, which took less than a minute in our test. If 
    - The facts, the repository link and the prototype on Home.
    - The repository link on 5. Release and How we work, and in the description of the GitHub database.
    - The pictures and icons that show the old product.
+   - What Home and the New idea template call the product, such as "the app". The instructions of the Ask Claude task use the same words, so change both together.
    - The step names in the description of the Cards database, and on the plan page.
    - The options of the Part and Owner fields, and the view of Ideas that is named after a person.
    - Pages that belong only to the old project, such as its research and the pages about its parts.
