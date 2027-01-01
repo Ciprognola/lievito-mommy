@@ -63,7 +63,7 @@ Do these in this order.
 7. **Empty the copied databases,** and move old pages to the trash. Keep both page templates and the empty milestones. If a milestone holds a plan page, keep and rename it, because deleting it would delete that page too.
 8. Repair what failed, using [notion-setup.md](notion-setup.md). A person repairs the buttons in Notion.
 9. Connect GitHub, as in part 3 below.
-10. [Set up Ask Claude](notion-setup.md#ask-claude) with a new task and key for each person, and delete the copied Ask Claude automation. In the task, use the addresses of the new Cards database and of the new views "Waiting for Claude", "Backlog: builds" and "Backlog: open cards". Then switch the notification automation on.
+10. [Set up Ask Claude](notion-setup.md#ask-claude) with a new task and key for each person, and delete the copied Ask Claude automation. In the task, use the addresses of the new Cards database and of the new views "Waiting for Claude", "Backlog: builds", "Backlog: framework builds" and "Backlog: open cards". Then switch the notification automation on.
 
 ## 3. Connect GitHub to Notion
 1. **Person:** follow the setup in [notion-sync.md](notion-sync.md). Make a new connection for this project, give it only the new Home page, and save its token as a repository secret. Never reuse or paste a token.

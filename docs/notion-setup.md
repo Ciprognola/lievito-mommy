@@ -79,8 +79,9 @@ Nothing is kept twice: every list is a view of the same databases, and the field
 | Framework | Ideas about the framework | Ideas, list | Part is empty. Status is not Released and not Not now | By Step, empty groups hidden |
 | Milestones | Backlog: builds | Table, read by Ask Claude | Product is the product | By Version |
 | Cards | Backlog: open cards | Table, read by Ask Claude | Status is not Done. For milestone is not empty | By Version |
+| Milestones | Backlog: framework builds | Table, read by Ask Claude | Product is the framework | By Version |
 
-If the framework has a milestone of its own, leave it out of the boards and of both backlog views.
+**Work on the framework:** its milestones have the Product and the Place of the framework. Its cards have "Framework" in the field Milestone, and the boards leave those cards out. Keep one empty framework milestone ready behind the one being built, or an idea about the framework has nowhere to go.
 
 ## Databases
 
@@ -146,7 +147,7 @@ One page for each tile. The page itself is the workspace.
 | Picture | Files | |
 | Counts | Select | Whose cards its bar counts: All parts, one option per part, Framework. Empty for no bar |
 | Milestones | Relation | The milestones that its bar counts |
-| Progress | Formula, shown as a bar | The average of those milestones, so an empty one counts as 0 |
+| Progress | Formula, shown as a bar | The average of those milestones, so an empty one counts as 0. For the framework, only its lowest open milestone that has cards |
 | Now | Formula | The release it is on, and how many cards are to do, doing and done |
 
 To show a number as a bar, open the field's settings in Notion and choose Show as Bar, with the format Percent.
@@ -161,6 +162,7 @@ The fields are the form, so there is no page template.
 | For milestone | Relation | Milestones, two-way with its Cards field |
 | From idea | Relation | Ideas, two-way with its Cards field |
 | Version* | Text | The milestone's version, such as 0.1. For a fix or an enhancement after the release, its own version, such as 0.1.1 |
+| Milestone | Select | "Framework" on cards about the framework. Empty on all others |
 | Board | Formula | The card's milestone, also in the backlog. Empty once the card is Done and its milestone is closed. The boards show only cards that have a value here |
 | What happens now | Formula | One or two sentences at the top of the card |
 | Step | Formula | Optional. Turns Version into the name of a step, for a plan page with its own steps |
@@ -356,7 +358,7 @@ The button only sets the idea's Claude field to Asked. The rest is set up once f
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
 1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
-2. **A view in Ideas** with the filter Idea by = that person. All tasks also share three views: "Waiting for Claude" in Ideas, with the filter Claude = Asked, and the two backlog views in [The lists](#the-lists).
+2. **A view in Ideas** with the filter Idea by = that person. All tasks also share four views: "Waiting for Claude" in Ideas, with the filter Claude = Asked, and the three backlog views in [The lists](#the-lists).
 3. **An automation in Ideas** for that view. When Claude is set to Asked, it sends a webhook without any fields:
    - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
    - Header `anthropic-version`: `2023-06-01`

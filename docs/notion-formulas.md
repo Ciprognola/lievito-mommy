@@ -128,7 +128,7 @@ link("Home", "<address of Home>")
 ### Progress of a place
 
 ```
-lets(c, format(prop("Counts")), n, length(prop("Milestones")), if(c == "" or n == 0, toNumber(""), round(prop("Milestones").map(lets(v, ifs(c == "Part A", current.prop("Part A"), c == "Part B", current.prop("Part B"), current.prop("Progress")), if(empty(v), 0, v))).sum() / n * 100) / 100))
+lets(c, format(prop("Counts")), n, length(prop("Milestones")), if(c == "" or n == 0, toNumber(""), if(c == "Framework", lets(m, prop("Milestones").filter(not current.prop("Closed") and length(current.prop("Cards")) > 0).sort(current.prop("Version")).first(), if(empty(m), 1, m.prop("Progress"))), round(prop("Milestones").map(lets(v, ifs(c == "Part A", current.prop("Part A"), c == "Part B", current.prop("Part B"), current.prop("Progress")), if(empty(v), 0, v))).sum() / n * 100) / 100)))
 ```
 
 ### Now
