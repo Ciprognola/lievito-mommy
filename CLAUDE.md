@@ -3,8 +3,8 @@
 These rules apply to every Claude and every person working in this repository. They are general. What is specific to this project, such as its parts, people and approvals, is in [PROJECT.md](PROJECT.md). Read that first.
 
 ## Before you write code
-- Read the current plan in `docs/milestones/`. Build only what it contains.
-- Work from one GitHub issue at a time. If there is no issue, ask your person.
+- Read the current plan in `docs/milestones/`. Build only what it contains, and only after a person has started that release.
+- Work from one GitHub issue at a time. If a card of the started release has no issue yet, open one with the card's link. Without a card, ask your person.
 - If something is unclear or missing from the plan, ask. Do not fill the gap with a guess.
 - Put new ideas in Notion, with the New idea button. If you cannot reach Notion, open an issue. Do not add them to the current work.
 
@@ -13,11 +13,29 @@ A person presses Ask Claude on the idea, or tells Claude in a chat. The Claude o
 
 1. Check it: write what you understood, what already exists, and your open questions on the idea's page. Never change the person's own words or write as if you were them. Never invent a fact: ask instead.
 2. Show the design of that one idea as a picture on its own page. It is only something to look at, so write no code and leave the product's mockup as it is. A small and quick model is enough.
-3. Suggest where it fits: the milestone, why there, what it needs first and its size. Suggest only milestones that exist. Then set the idea to Decide.
-4. A person looks at it and decides: approve, change or reject. Only a person approves or rejects an idea.
-5. After that yes, design it properly and add it to the mockup of its part, if there is one. Then link it to its milestone.
+3. Give it a size and suggest a release. Read [the whole backlog](#which-release-an-idea-goes-into) first. Then set the idea to Decide.
+4. A person looks at it and decides: approve, change or reject. The person can also choose another release. Only a person approves or rejects an idea.
+5. After that yes, design it properly and add it to the mockup of its part, if there is one. Then put it in its release and make its cards, each small enough for one Claude to finish alone. Leave their owner empty, because people decide who builds what.
 
-The picture helps people decide on one idea. The milestone's prototype joins the agreed ideas, and both people agree on it before anyone writes code.
+The picture helps people decide on one idea. The release's prototype joins the agreed ideas, and both people agree on it before anyone writes code.
+
+### Which release an idea goes into
+- An idea can go into any release that is not closed, also a far one. Do not choose the nearest one out of habit.
+- Look at the idea's size, at what each release already holds, at what the idea needs first, and at which ideas belong together. Write down why it goes there, and why not earlier.
+- Never put an idea before something it needs.
+- A release that is being built counts as full. A new feature goes into a later one, unless a person decides otherwise.
+- A fix or a small enhancement to something already released gets its own version, such as 0.1.1.
+- Never move other ideas to make room, and never make a new release. Suggest it instead.
+
+## From planning to a closed release
+Each 0.1 step is one release, and its milestone page in Notion holds the plan.
+
+1. **Planning:** ideas are approved and planned into it. Nobody writes code.
+2. **Start:** a person decides that it holds enough, and starts it by hand. Before that, both people agree on its prototype and plan, and a Claude copies both to GitHub.
+3. **Building:** Claudes build its cards. GitHub moves each card to Done when its pull request is merged.
+4. **Close:** when every card is Done, people check the result, publish the release on GitHub, and close it in Notion. The next release is then open for planning.
+
+Only a person starts or closes a release. Planning for later releases goes on while one is being built.
 
 ## Splitting a release between two Claudes
 - Every item has one area and a size (S, M or L) in the milestone plan, and one owner before anyone starts it. An area is a folder or feature that one Claude can change alone.
