@@ -40,7 +40,7 @@ The field Phase shows where a release is. Nobody sets it by hand.
 
 Closing in Notion publishes nothing on GitHub. A fix after the release is a card in the closed milestone, with its own version such as 0.1.1. It shows on the board and does not open the milestone again.
 
-After each approved idea, Claude fills in the release's page: its goal, the pictures of the design, and the plan with one row for each card. Questions that are still open stand in the card they concern, with a line for the answer. A person answers them there before anyone builds that card. Ticking boxes, agreeing on the prototype, and starting or closing stay with people.
+After each approved idea, Claude fills in the release's page: a picture of its goal and pictures of its screens. Its cards show there by themselves. Questions that are still open stand in the card they concern, with a line for the answer. A person answers them there before anyone builds that card. Ticking boxes, agreeing on the prototype, and starting or closing stay with people.
 
 To reject an idea that was already approved, set Stage to Not now and press Ask Claude. Cards that nobody started leave the release and the board, and stay linked to the idea. Cards that are being built or done stay where they are, and so does a card that another idea needs first. To bring the idea back, set Stage to Decide and press Approve. It gets the same cards again.
 
@@ -268,47 +268,45 @@ After you press Approve, Claude writes here which build it is in and which cards
 For an idea about all parts, or about the framework, Claude adds a box for each person under "You decide".
 
 ### New milestone
-Sets Stage to Plan, Product to the product, and Places to Road to 1.0 and each part. The bar stands at the top and the tiles at the bottom. The names in angle brackets are links to those pages.
+Sets Stage to Plan, Product to the product, and Places to Road to 1.0 and each part. Give it a cover and a Picture. The bar stands at the top and the tiles at the bottom. Between them is one block with four tabs:
+
+| Tab | What it shows | Who fills it in |
+| --- | --- | --- |
+| 👀 See it | Pictures of the goal and the screens, the status, and the ideas it comes from | Claude, after each Approve |
+| 🗂️ Cards | A live board of this release's cards, with Size, Part and Owner | Nobody. It follows the cards |
+| 👉 Decide | What people agree on before the release starts. A red box while a card has an open question | People |
+| 🏁 Close | The checks, the summary and the short review | People |
+
+- The list in Cards is a view of Cards with the filter For milestone = this page, and its columns are Status. On a page made from the template, Notion changes the filter to the new page by itself.
+- A milestone of the framework needs no Decide tab.
+- The pictures for an empty release are in `docs/notion-pictures/cover`.
+
+This is the text, without the boxes' colours and the list in Cards. The names in angle brackets are links to those pages.
+
+**See it**
 
 ```markdown
-**Goal:** what people can do when this milestone is finished.
+<the picture for an empty release>
 
-## 1 · Planning
+**Status:** Draft. Nothing is approved yet.
+```
 
-Approved ideas bring their own cards here. When you think there is enough, agree on the prototype and the plan below. Then press Start or close at the top. Nobody writes code before that.
+**Decide,** in a yellow box:
 
-### Prototype
-
-Claude joins the designs of the agreed ideas into one prototype, and puts it here. Nobody writes code while the status is Draft.
-
-| Milestone | Version | Date | Real | Only for show | Status |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  | Draft |
+```markdown
+**Your turn:** is there enough in it, and are the pictures and cards right? Then agree and press Start or close at the top. Nobody writes code before that.
 
 - [ ] Person A agrees
 - [ ] Person B agrees
+- [ ] A Claude copied the agreed plan to docs/milestones in GitHub
+```
 
-### Plan
+**Close,** with the first lines in a green box and the short review folded:
 
-The cards of each approved idea are already on the board. Claude checks them against the agreed prototype and adds what is missing. Shared work goes first. One area belongs to one Claude. About a third stays unassigned.
+```markdown
+**When every card is Done:** do these checks, then press Start or close at the top. The next build opens by itself. This publishes nothing on GitHub.
 
-| Item | Area | Size | Needs first | Built by |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
-
-**Not in this milestone:**
-
-- [ ] The plan is agreed and a Claude copied it to docs/milestones in GitHub
-
-## 2 · Building
-
-The cards are on <Board>. The bars at the top of this page follow them. The pull requests are in each workspace, <Part A> and <Part B>.
-
-## 3 · Closing
-
-Do these checks when every card is Done. Then press Start or close at the top, and the next build opens for planning by itself. Closing here publishes nothing on GitHub.
-
-- [ ] Every card is Done or moved to a later milestone
+- [ ] Every card is Done or moved to a later build
 - [ ] Each part is checked by a person
 - [ ] A person publishes the release on GitHub
 - [ ] The summary and the short review below are filled in
