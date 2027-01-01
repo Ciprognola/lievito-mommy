@@ -42,6 +42,8 @@ Closing in Notion publishes nothing on GitHub. A fix after the release is a card
 
 After each approved idea, Claude fills in the release's page: its goal, the pictures of the design, and the plan with one row for each card. Questions that are still open stand in the card they concern, with a line for the answer. A person answers them there before anyone builds that card. Ticking boxes, agreeing on the prototype, and starting or closing stay with people.
 
+To reject an idea that was already approved, set Stage to Not now and press Ask Claude. Cards that nobody started leave the release and the board, and stay linked to the idea. Cards that are being built or done stay where they are, and so does a card that another idea needs first. To bring the idea back, set Stage to Decide and press Approve. It gets the same cards again.
+
 ## Pages
 
 Nothing is kept twice: every list is a view of the same databases, and the field Part decides where something shows. Part "Both" shows on Home and in every workspace. An idea without a Part is about how the project is run, and shows on Framework.
@@ -358,9 +360,9 @@ The formulas are in [notion-formulas.md](notion-formulas.md#buttons).
 
 The button sets the idea's Claude field to Asked, and fills in Idea by with the person who pressed it when it is empty. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup. An idea without an owner, which the button filled in, with its steps moving on the open page. An approved idea for a part without a mockup, which got its cards, their open questions and a filled-in release page in about 90 seconds.
+**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup. An idea without an owner, which the button filled in, with its steps moving on the open page. An approved idea, with and without a mockup, which got its cards and a filled-in release page in less than 2 minutes. Rejecting an approved idea, and approving it again, which brought the same cards back.
 
-**Not tested yet:** filling in the release's page for an idea that also goes into a mockup, the pages on a phone, the second Approve, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
+**Not tested yet:** the pages on a phone, the second Approve, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
@@ -380,7 +382,7 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
 | New | Checks it, draws the design as a picture in the idea and suggests where it fits |
 | Decide | Changes the design after the comments |
 | Building | Adds it to its part's mockup, if there is one. Puts it in the release that the person chose, or else in the suggested one. Makes one to four cards, also for a feature it depends on, and puts each open question in its card. Fills in the release's page. If the person chose another release later, moves its open cards along |
-| Not now, with a shared mockup | Takes the idea out of the mockup |
+| Not now | Takes its cards that nobody started out of the release and off the board, and its parts out of the release's page. Takes it out of the mockup, if it is there |
 | Anything else | Nothing |
 
 **If Claude does not start or stops:** the top of the idea says so, after 4 minutes without a start or 15 minutes without a change, and asks to press Ask Claude again. After a missing start that takes two presses: the first resets it, the second starts Claude. This was tested with the real button. If that doesn't help, open ⚡ in Ideas. When a request was refused, Notion pauses the automation there and shows nothing on the idea. Fix the key, then turn the automation on again.
