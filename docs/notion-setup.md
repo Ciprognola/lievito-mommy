@@ -17,13 +17,15 @@ A Claude connected to Notion can make everything here except the buttons, the au
 | 1. You write it | A person | Writes one sentence and presses Ask Claude |
 | 2. Claude draws it | Claude | Puts a picture of the design in the idea, checks it and suggests a release |
 | 3. You decide | A person | Yes: press Approve. Change: write a comment and press Ask Claude. Another release: choose it under Milestone, then press Approve. No: set Stage to Not now |
-| 4. Claude plans it | Claude | Starts by itself after Approve. Puts the idea in its release and makes one to four cards |
+| 4. Claude plans it | Claude | Starts by itself after Approve. Puts the idea in its release, makes one to four cards and fills in the release's page |
 | 5. It is built | Claude | The cards move to Done on the board, after a person starts the release |
 | 6. You try it | A person | Tries the result and presses Approve again. It goes out with its release |
 
 The top of each idea shows these steps live: the current one, who acts, what to do now, and its release with its cards. The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
 
-An idea can go into any release that is not closed, by its size and by what is already planned. The rules are in [CLAUDE.md](../CLAUDE.md), and the exact steps in [ask-claude-task.md](ask-claude-task.md).
+While Claude works, the top also lists its small steps and the time of the last change. A person can keep the page open, and it updates by itself.
+
+An idea can go into any release that is not closed, by its size and by what is already planned. If it depends on something that no card makes yet, Claude makes a card for that too, in the same release. The rules are in [CLAUDE.md](../CLAUDE.md), and the exact steps in [ask-claude-task.md](ask-claude-task.md).
 
 ### From planning to a closed release
 The field Phase shows where a release is. Nobody sets it by hand.
@@ -37,6 +39,10 @@ The field Phase shows where a release is. Nobody sets it by hand.
 | Closed | A person pressed it again | The next version is in Planning by itself |
 
 Closing in Notion publishes nothing on GitHub. A fix after the release is a card in the closed milestone, with its own version such as 0.1.1. It shows on the board and does not open the milestone again.
+
+After each approved idea, Claude fills in the release's page: a picture of its goal and pictures of its screens. Its cards show there by themselves. Questions that are still open stand in the card they concern, with a line for the answer. A person answers them there before anyone builds that card. Ticking boxes, agreeing on the prototype, and starting or closing stay with people.
+
+To reject an idea that was already approved, set Stage to Not now and press Ask Claude. Cards that nobody started leave the release and the board, and stay linked to the idea. Cards that are being built or done stay where they are, and so does a card that another idea needs first. To bring the idea back, set Stage to Decide and press Approve. It gets the same cards again.
 
 ## Pages
 
@@ -102,7 +108,10 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | Plan | Formula | Its release, and every card with its status |
 | Cards to move | Formula | True when a person chose another release and the open cards are still in the old one |
 | Idea by | Person | Whose idea it is |
-| Claude | Select | Asked, Working, Finished. Empty means not asked |
+| Claude | Select | Asked, Working, Finished, Again. Empty means not asked. Again means that the button was reset and has to be pressed once more |
+| Claude's step | Select, hidden | Reads your idea and the plan, Draws the picture, Picks a build, Puts it in the app, Makes the cards, Fills in the build, Checks the page. Claude sets it while it works and empties it at the end |
+| Last change | Last edited time, hidden | Fills itself. Shows when Claude last did something |
+| Claude now | Formula, hidden | Whether Claude is starting, working, did not start or stopped |
 | Milestone | Relation | Milestones, two-way with its Ideas field |
 | Where it fits | Text | The release that Claude suggests, and why |
 | Cards | Relation | Cards, two-way with its From idea field |
@@ -259,47 +268,45 @@ After you press Approve, Claude writes here which build it is in and which cards
 For an idea about all parts, or about the framework, Claude adds a box for each person under "You decide".
 
 ### New milestone
-Sets Stage to Plan, Product to the product, and Places to Road to 1.0 and each part. The bar stands at the top and the tiles at the bottom. The names in angle brackets are links to those pages.
+Sets Stage to Plan, Product to the product, and Places to Road to 1.0 and each part. Give it a cover and a Picture. The bar stands at the top and the tiles at the bottom. Between them is one block with four tabs:
+
+| Tab | What it shows | Who fills it in |
+| --- | --- | --- |
+| 👀 See it | Pictures of the goal and the screens, the status, and the ideas it comes from | Claude, after each Approve |
+| 🗂️ Cards | A live board of this release's cards, with Size, Part and Owner | Nobody. It follows the cards |
+| 👉 Decide | What people agree on before the release starts. A red box while a card has an open question | People |
+| 🏁 Close | The checks, the summary and the short review | People |
+
+- The list in Cards is a view of Cards with the filter For milestone = this page, and its columns are Status. On a page made from the template, Notion changes the filter to the new page by itself.
+- A milestone of the framework needs no Decide tab.
+- The pictures for an empty release are in `docs/notion-pictures/cover`.
+
+This is the text, without the boxes' colours and the list in Cards. The names in angle brackets are links to those pages.
+
+**See it**
 
 ```markdown
-**Goal:** what people can do when this milestone is finished.
+<the picture for an empty release>
 
-## 1 · Planning
+**Status:** Draft. Nothing is approved yet.
+```
 
-Approved ideas bring their own cards here. When you think there is enough, agree on the prototype and the plan below. Then press Start or close at the top. Nobody writes code before that.
+**Decide,** in a yellow box:
 
-### Prototype
-
-Claude joins the designs of the agreed ideas into one prototype, and puts it here. Nobody writes code while the status is Draft.
-
-| Milestone | Version | Date | Real | Only for show | Status |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  | Draft |
+```markdown
+**Your turn:** is there enough in it, and are the pictures and cards right? Then agree and press Start or close at the top. Nobody writes code before that.
 
 - [ ] Person A agrees
 - [ ] Person B agrees
+- [ ] A Claude copied the agreed plan to docs/milestones in GitHub
+```
 
-### Plan
+**Close,** with the first lines in a green box and the short review folded:
 
-The cards of each approved idea are already on the board. Claude checks them against the agreed prototype and adds what is missing. Shared work goes first. One area belongs to one Claude. About a third stays unassigned.
+```markdown
+**When every card is Done:** do these checks, then press Start or close at the top. The next build opens by itself. This publishes nothing on GitHub.
 
-| Item | Area | Size | Needs first | Built by |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
-
-**Not in this milestone:**
-
-- [ ] The plan is agreed and a Claude copied it to docs/milestones in GitHub
-
-## 2 · Building
-
-The cards are on <Board>. The bars at the top of this page follow them. The pull requests are in each workspace, <Part A> and <Part B>.
-
-## 3 · Closing
-
-Do these checks when every card is Done. Then press Start or close at the top, and the next build opens for planning by itself. Closing here publishes nothing on GitHub.
-
-- [ ] Every card is Done or moved to a later milestone
+- [ ] Every card is Done or moved to a later build
 - [ ] Each part is checked by a person
 - [ ] A person publishes the release on GitHub
 - [ ] The summary and the short review below are filled in
@@ -335,7 +342,7 @@ Add each lesson or rule change to <Decisions and lessons>.
 | --- | --- | --- | --- |
 | New idea | Each workspace | Add page to Ideas, with the template New idea. Part = that part, Idea by = Whoever clicked | Open Page added |
 | New shared idea | Home | The same, with Part = Both | Open Page added |
-| Ask Claude | Each idea | Edit property on This page: Claude = Asked | |
+| Ask Claude | Each idea | Edit property on This page: Claude and Idea by, with the formulas for Ask Claude | |
 | Approve | Each idea | Edit property on This page: Stage and Claude, with the formulas for Approve | |
 | Start or close | Each milestone | Edit property on This page: Stage, with its formula | |
 | Make a card | Each milestone | Add page to Cards. For milestone = This page, Status = To do | Open Page added |
@@ -349,15 +356,15 @@ The formulas are in [notion-formulas.md](notion-formulas.md#buttons).
 
 ## Ask Claude
 
-The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
+The button sets the idea's Claude field to Asked, and fills in Idea by with the person who pressed it when it is empty. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup.
+**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup. An idea without an owner, which the button filled in, with its steps moving on the open page. An approved idea, with and without a mockup, which got its cards and a filled-in release page in less than 2 minutes. Rejecting an approved idea, and approving it again, which brought the same cards back.
 
 **Not tested yet:** the pages on a phone, the second Approve, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
-1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
+1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage and sets Claude's step as it goes, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
 2. **A view in Ideas** with the filter Idea by = that person. All tasks also share four views: "Waiting for Claude" in Ideas, with the filter Claude = Asked, and the three backlog views in [The lists](#the-lists).
 3. **An automation in Ideas** for that view. When Claude is set to Asked, it sends a webhook without any fields:
    - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
@@ -372,8 +379,8 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
 | --- | --- |
 | New | Checks it, draws the design as a picture in the idea and suggests where it fits |
 | Decide | Changes the design after the comments |
-| Building | Adds it to its part's mockup, if there is one. Puts it in the release that the person chose, or else in the suggested one. Makes one to four cards. If the person chose another release later, moves its open cards along |
-| Not now, with a shared mockup | Takes the idea out of the mockup |
+| Building | Adds it to its part's mockup, if there is one. Puts it in the release that the person chose, or else in the suggested one. Makes one to four cards, also for a feature it depends on, and puts each open question in its card. Fills in the release's page. If the person chose another release later, moves its open cards along |
+| Not now | Takes its cards that nobody started out of the release and off the board, and its parts out of the release's page. Takes it out of the mockup, if it is there |
 | Anything else | Nothing |
 
-**If an idea stays on Asked:** check that Idea by is filled in. If a request was refused, Notion pauses the automation and shows nothing on the idea. Fix the key, then turn the automation on again.
+**If Claude does not start or stops:** the top of the idea says so, after 4 minutes without a start or 15 minutes without a change, and asks to press Ask Claude again. After a missing start that takes two presses: the first resets it, the second starts Claude. This was tested with the real button. If that doesn't help, open ⚡ in Ideas. When a request was refused, Notion pauses the automation there and shows nothing on the idea. Fix the key, then turn the automation on again.

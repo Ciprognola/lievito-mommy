@@ -116,11 +116,11 @@ Take one small, real item through the whole path. The field What to do now, on e
 
 1. In the workspace of a part, press New idea and write one sentence. Press Ask Claude. Claude draws it, gives it a size and suggests a release.
 2. **Person:** look at the picture, then press Approve. Claude puts the idea in its release and makes its cards.
-3. **Person:** open the release that is in Planning. Agree its prototype and plan, and have a Claude copy both to GitHub. Then press Start or close.
+3. **Person:** open the release that is in Planning. Look at its pictures and cards, answer the open questions, and agree in the tab Decide. Have a Claude copy the prototype and the plan to GitHub. Then press Start or close.
 4. A Claude opens a GitHub issue with the card's link on its "Notion card" line, and then a pull request that says `Closes #` and the issue number. The card should move to Doing.
 5. **Person:** approve and merge. The card should move to Done, and the idea to step 6. Try the result, then press Approve on the idea.
 6. **Person:** publish the release on GitHub. It should appear in the GitHub database.
-7. Fill in the short review on the milestone's page. **Person:** press Start or close. The next release should open for planning by itself.
+7. Fill in the tab Close on the milestone's page. **Person:** press Start or close. The next release should open for planning by itself.
 
 The project is ready when every step worked without a repair. Correct this guide where it did not.
 
