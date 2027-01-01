@@ -1,81 +1,87 @@
 # Set up the Notion workspace
 
-This is what the Notion workspace is made of. Use it to repair a copy or to build the workspace again. [new-project.md](new-project.md) says when.
+This is what the Notion workspace is made of. Use it to repair a copy or to build the workspace again. [new-project.md](new-project.md) says when. The formulas are in [notion-formulas.md](notion-formulas.md).
 
-A Claude connected to Notion can make everything here except the buttons and the automations. Those are made in Notion itself, by a person or by a Claude using that person's browser. Replacing the whole text of a page that has buttons can remove them, so change only the part that needs it.
+A Claude connected to Notion can make everything here except the buttons, the automations and the bar display of a number. Those are made in Notion itself, by a person or by a Claude using that person's browser. Replacing the whole text of a page that has buttons can remove them, so change only the part that needs it.
 
-**The names here are general.** Part A and Part B stand for the project's parts, and Person A and Person B for the people who own them. Replace them with your own names, also in the formulas. A project with more parts adds one workspace, one option and one line in the formulas for each. The formulas use "Both" for the option for all parts.
+**The names here are general.** Part A and Part B stand for the project's parts, and Person A and Person B for the people who own them. Replace them with your own names, also in the formulas. The option for all parts is called "Both". A project with more parts adds one page, one option and one line in the formulas for each.
+
+**A release, a milestone and a build are the same thing:** one 0.1 step. Milestones is the name of the database, and the texts in Notion say build.
+
+## How the work flows
+
+### From an idea to a card
+
+| Step | Who | What happens |
+| --- | --- | --- |
+| 1. You write it | A person | Writes one sentence and presses Ask Claude |
+| 2. Claude draws it | Claude | Puts a picture of the design in the idea, checks it and suggests a release |
+| 3. You decide | A person | Yes: press Approve. Change: write a comment and press Ask Claude. Another release: choose it under Milestone, then press Approve. No: set Stage to Not now |
+| 4. Claude plans it | Claude | Starts by itself after Approve. Puts the idea in its release and makes one to four cards |
+| 5. It is built | Claude | The cards move to Done on the board, after a person starts the release |
+| 6. You try it | A person | Tries the result and presses Approve again. It goes out with its release |
+
+The top of each idea shows these steps live: the current one, who acts, what to do now, and its release with its cards. The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
+
+An idea can go into any release that is not closed, by its size and by what is already planned. The rules are in [CLAUDE.md](../CLAUDE.md), and the exact steps in [ask-claude-task.md](ask-claude-task.md).
+
+### From planning to a closed release
+The field Phase shows where a release is. Nobody sets it by hand.
+
+| Phase | When | What happens |
+| --- | --- | --- |
+| Backlog | A lower version is not closed yet | Approved ideas and their cards can already go in |
+| Planning | It is the lowest version that is not closed | People approve ideas until there is enough. Holds shows how much is in it, such as "2 small, 1 large" |
+| Building | A person pressed Start or close | The cards move to Done. New features go to a later release |
+| Ready to close | Every card is Done | People do the checks on the page, publish the release on GitHub, then press Start or close |
+| Closed | A person pressed it again | The next version is in Planning by itself |
+
+Closing in Notion publishes nothing on GitHub. A fix after the release is a card in the closed milestone, with its own version such as 0.1.1. It shows on the board and does not open the milestone again.
 
 ## Pages
 
-One shared Home, one workspace for each part, and the Library. Nothing is kept twice: every list is a view of the same databases, and the field Part decides where something shows.
+Nothing is kept twice: every list is a view of the same databases, and the field Part decides where something shows. Part "Both" shows on Home and in every workspace. An idea without a Part is about how the project is run, and shows on Framework.
 
-| Page | What it is for |
+| Page | In this order |
 | --- | --- |
-| Home | Manage all parts together: what waits for whom, the shared board, and the way to 1.0 |
-| Part A, Part B | The daily work of one part. Its owner can do everything there, and the other person can see it |
-| Library | How we work, Research and the full databases |
+| Home | Picture tiles for the main pages, with their progress. New shared idea. The way to 1.0, with a bar for the whole project and for each part. The release we are on. Your turn. The board. Folded: every release with its fixes, the mockup, about the project, How the tiles work |
+| Part A, Part B | New idea, which fills in this part. The release we are on. Your turn. The part's mockup, if there is one. Its ideas by step. Its board. Folded: its releases, open pull requests and closed ideas |
+| Road to 1.0 | The bars, and every release as a card with its picture, phase and progress |
+| Board | All cards, with one tab for all parts and one for each part |
+| Framework | How the project is run, its own steps, and the ideas without a Part |
+| Library | How we work, Research, Decisions and lessons, and the full databases |
 
-- **The bar:** one synced block at the top of every page and of both page templates, with links to Home, each part and Library. The original is on Home, so one change there reaches all copies.
-- **Part = all parts:** shows on Home and in every workspace.
-- **Part is empty:** an idea about how the project is run. It shows in no workspace.
-
-### Home
-In this order:
-
-1. The bar and the picture
-2. A link to each workspace
-3. The button New shared idea
-4. Waiting for: the ideas that need someone, grouped by who has to act
-5. Board: the cards of the current milestones, for all parts
-6. The way to 1.0: each 0.1 step with the progress of each part, and its fixes under it
-7. Library, and folded: the product's mockup, what the project is, and the framework
-
-### A workspace
-In this order:
-
-1. The bar and the picture
-2. The button New idea, which fills in this part
-3. Waiting for the owner of this part
-4. A link to the part's mockup, if there is one
-5. Ideas by status
-6. The builds of this part
-7. Its board
-8. Folded: open pull requests, and closed ideas
+- **The bar on top:** one synced block on every page and in both page templates, with links to Home, each part, Board and Road to 1.0. Keep it to five links, because on a phone it wraps.
+- **Where to? at the bottom:** one synced block with the tiles, on every page. A tile opens wherever you press it. A link inside a coloured box looks like a button, but only its words react, so don't use one as a button.
+- **The tiles:** each tile is a page of the database Places, which sits folded on Home under How the tiles work. Part A, Part B, Road to 1.0, Board and Framework are pages of that database.
+- **How an idea becomes a card:** the six steps as a picture, in a folded synced block on Home and in each workspace.
+- The original of every synced block is on Home, so one change there reaches all copies.
+- **Pictures:** Notion loads them from `docs/notion-pictures` in the repository, at a fixed commit. Names that start with `own-` belong to the project. All others are general.
 
 ### The lists
-"Own" means that Part is this part or all parts.
+"Own" means that Part is this part or Both.
 
 | Where | List | Database and layout | Filter | Grouping and sorting |
 | --- | --- | --- | --- | --- |
-| Home | Waiting for | Ideas, gallery | Part and Waiting for are not empty | By Waiting for, empty groups hidden |
-| Home | Board | Cards, board | Board is not empty | Columns by Status, rows by Board |
-| Home | The way to 1.0 | Milestones, table with each part's progress | Product is the product | By Version |
-| Workspace | Waiting for the owner | Ideas, list | Own. Waiting for is the owner or both people | |
-| Workspace | Ideas | Ideas, list | Own. Status is not Released and not Not now | By Status, empty groups hidden |
-| Workspace | Builds | Milestones, table with this part's progress | Product is the product. Stage is not Not planned | By Version |
-| Workspace | Board | Cards, board | Own. Board is not empty | Columns by Status |
+| Home, bottom of every page | Tiles | Places, gallery | | By Order |
+| Home, Road to 1.0 | Bars | Places, table with Progress and Now | Counts is All parts or a part | By Order |
+| Home, workspaces | The release we are on | Milestones | Product is the product. Phase is not Backlog and not Closed | |
+| Home | Your turn | Ideas, gallery | Part and Waiting for are not empty | By Waiting for, empty groups hidden |
+| Home, Board | Board | Cards, board | Board is not empty | Columns by Status, rows by Board |
+| Home | Every release to 1.0 | Milestones, table with each part's progress and Cards done | Product is the product | By Version |
+| Road to 1.0 | Every release | Milestones, with Phase, Ideas, Holds and Progress | Product is the product | By Version |
+| Workspace | Your turn | Ideas, list | Own. Waiting for is the owner or both people | |
+| Workspace | Ideas | Ideas, list | Own. Status is not Released and not Not now | By Step, empty groups hidden |
+| Workspace | Board | Cards, board | Own. Board is not empty | Columns by Status, rows by Board |
+| Workspace | Releases | Milestones, table with this part's progress, Phase and Cards done | Product is the product | By Version |
 | Workspace | Open pull requests | GitHub, list | Own. Kind is Pull request, State is Open. A draft shows once it is ready for review | |
 | Workspace | Closed ideas | Ideas, list | Own. Status is Released or Not now | |
+| Framework | Ideas about the framework | Ideas, list | Part is empty. Status is not Released and not Not now | By Step, empty groups hidden |
+| Milestones | Backlog: builds | Table, read by Ask Claude | Product is the product | By Version |
+| Cards | Backlog: open cards | Table, read by Ask Claude | Status is not Done. For milestone is not empty | By Version |
+| Milestones | Backlog: framework builds | Table, read by Ask Claude | Product is the framework | By Version |
 
-If the framework has a milestone of its own, leave it out of both boards.
-
-### How an idea moves forward
-
-| Status | Whose turn | What happens |
-| --- | --- | --- |
-| New | A person, then Claude | The person writes the idea and presses Ask Claude. Claude checks it, puts one to three pictures of the design on the idea's page and writes where it fits |
-| Decide | A person | Looks at the design. Yes: press Approve. Change: write a comment and press Ask Claude. No: set Stage to Not now |
-| Building | Claude, then a person | After Approve, Claude starts by itself. It adds the idea to its part's mockup, if there is one, and links the milestone. Then a person presses Make a card for each step |
-| Check | A person | Every card is Done. Try the result, then press Approve |
-| Ready | Nobody | It goes out with its milestone |
-| Released | Nobody | Its milestone is released |
-| Not now | Nobody | Set aside. Set Stage to New to pick it up again |
-
-The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
-
-### Versions
-Each 0.1 step is one milestone, and all parts share it. A fix or an enhancement after its release is a card in the same milestone with its own version, such as 0.1.1. It gets its own line under that step in The way to 1.0.
+**Work on the framework:** its milestones have the Product and the Place of the framework. Its cards have "Framework" in the field Milestone, and the boards leave those cards out. Keep one empty framework milestone ready behind the one being built, or an idea about the framework has nowhere to go.
 
 ## Databases
 
@@ -86,18 +92,24 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | Field | Type | Options |
 | --- | --- | --- |
 | Name | Title | |
-| Part | Select | One option per part, and one for all parts. Empty for an idea about the framework |
+| Part | Select | One option per part, and Both. Empty for an idea about the framework |
 | Stage | Select | New, Decide, Building, Ready, Not now. Set by people, buttons and Claude |
-| Status | Formula | The stage, plus Check and Released. The lists use this field |
+| Status | Formula | The stage, plus Check and Released |
+| Step | Formula | Which of the six steps it is at. The lists group by this field |
 | Waiting for | Formula | Claude, the owner of the part, both people, or empty |
 | What to do now | Formula | One sentence with the next step |
+| Journey | Formula | Who acts, what to do now, and the six steps with the current one marked |
+| Plan | Formula | Its release, and every card with its status |
+| Cards to move | Formula | True when a person chose another release and the open cards are still in the old one |
 | Idea by | Person | Whose idea it is |
 | Claude | Select | Asked, Working, Finished. Empty means not asked |
 | Milestone | Relation | Milestones, two-way with its Ideas field |
-| Where it fits | Text | Claude's suggestion for the milestone, and why |
+| Where it fits | Text | The release that Claude suggests, and why |
 | Cards | Relation | Cards, two-way with its From idea field |
 | Go to | Formula | A link to the workspace of its part |
-| Ask Claude, Approve, Make a card | Button | See [Buttons](#buttons) |
+| Ask Claude, Approve | Button | See [Buttons](#buttons) |
+
+At the top of an idea, show the two buttons, then Journey and Plan, then Milestone, Cards, Part, Stage and Idea by. Hide the other fields.
 
 ### Milestones
 
@@ -106,16 +118,39 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | Name | Title | |
 | Version | Text | |
 | Release date | Date | |
-| Product | Select | One option for the product and one for the framework. The way to 1.0 shows only the product |
-| Stage | Select | Not planned, Prototype, Plan, Build, Release, Review, Done |
-| Part A, Part B | Formula | The progress of each part, with a line for each fix |
+| Product | Select | One option for the product and one for the framework |
+| Stage | Select, hidden | Plan, Build, Done. Only the button sets it |
+| Closed | Formula | True when it is closed |
+| Phase | Formula | Backlog, Planning, Building, Ready to close or Closed |
+| Journey | Formula | The phase, what to do now, and the steps Planning, Building and Closing |
 | What to do now | Formula | One sentence with the next step |
+| Holds | Formula | How much is in it, by size |
+| Progress | Formula, shown as a bar | The share of its cards that are Done |
+| Part A, Part B | Formula, shown as a bar | The same for each part |
+| Cards done | Formula | Such as "1 of 2 cards", with a line for each fix |
+| Picture | Files | The picture of the release |
+| Places | Relation | The places whose bar counts it, two-way with Milestones in Places. Phase needs this, so fill it in |
 | Go to | Formula | A link to Home |
 | Ideas | Relation | Ideas, two-way with its Milestone field |
 | Cards | Relation | Cards, two-way with its For milestone field |
-| Next step, Make a card | Button | See [Buttons](#buttons) |
+| Start or close, Make a card | Button | See [Buttons](#buttons) |
 
-On both, show the stage, the buttons, Go to and What to do now at the top of the page. Make one milestone for each 0.1 step up to 1.0 at the start, with the Stage Not planned.
+Make one milestone for each 0.1 step up to 1.0 at the start. Versions are compared as text, which is right from 0.1 to 1.0, but would put 0.10 before 0.2.
+
+### Places
+One page for each tile. The page itself is the workspace.
+
+| Field | Type | Options |
+| --- | --- | --- |
+| Name, About | Title, Text | |
+| Order | Number | |
+| Picture | Files | |
+| Counts | Select | Whose cards its bar counts: All parts, one option per part, Framework. Empty for no bar |
+| Milestones | Relation | The milestones that its bar counts |
+| Progress | Formula, shown as a bar | The average of those milestones, so an empty one counts as 0. For the framework, only its lowest open milestone that has cards |
+| Now | Formula | The release it is on, and how many cards are to do, doing and done |
+
+To show a number as a bar, open the field's settings in Notion and choose Show as Bar, with the format Percent.
 
 ### Cards
 The fields are the form, so there is no page template.
@@ -127,7 +162,9 @@ The fields are the form, so there is no page template.
 | For milestone | Relation | Milestones, two-way with its Cards field |
 | From idea | Relation | Ideas, two-way with its Cards field |
 | Version* | Text | The milestone's version, such as 0.1. For a fix or an enhancement after the release, its own version, such as 0.1.1 |
-| Board | Formula | The card's milestone while that is current. The boards show only cards that have a value here |
+| Milestone | Select | "Framework" on cards about the framework. Empty on all others |
+| Board | Formula | The card's milestone, also in the backlog. Empty once the card is Done and its milestone is closed. The boards show only cards that have a value here |
+| What happens now | Formula | One or two sentences at the top of the card |
 | Step | Formula | Optional. Turns Version into the name of a step, for a plan page with its own steps |
 | Part, or the name set in `PART_FIELD`* | Select | One option per part, and one for all parts* |
 | Type | Select | Feature, Enhancement, Bug, Setup |
@@ -170,10 +207,10 @@ The fields are the form, so there is no page template.
 ## Page templates
 
 ### New idea
-Sets Stage to New. Starts with the bar, then:
+Sets Stage to New. The bar stands at the top and the tiles at the bottom, with this text between them:
 
 ```markdown
-## The idea
+## 1 · You write the idea
 
 One sentence is enough. Then press Ask Claude at the top.
 
@@ -183,17 +220,11 @@ One sentence is enough. Then press Ask Claude at the top.
 
 **How do we know it worked?**
 
-## The design
+## 2 · Claude draws it
 
-Claude puts a picture of the design here. It is only something to look at.
+Claude puts a picture here. It is only something to look at.
 
-## You decide
-
-- **Yes:** press Approve at the top. Claude goes on by itself.
-- **Change it:** write a comment and press Ask Claude.
-- **No:** set Stage to Not now.
-
-## Claude's check
+### Claude's check
 
 **What I understood:**
 
@@ -201,7 +232,9 @@ Claude puts a picture of the design here. It is only something to look at.
 
 **Open questions:**
 
-## Where it fits
+### Where it fits
+
+Claude looks at the size and at everything already planned. An idea can go into any build that is not closed, also a far one.
 
 **Milestone:**
 
@@ -210,17 +243,32 @@ Claude puts a picture of the design here. It is only something to look at.
 **What it needs first:**
 
 **Size:** S, M or L
+
+## 3 · You decide
+
+- **Yes:** press Approve at the top. Claude puts the idea in its build and makes the cards.
+- **Change it:** write a comment and press Ask Claude.
+- **Another build:** pick it under Milestone at the top, then press Approve.
+- **No:** set Stage to Not now.
+
+## 4 · Claude plans it
+
+After you press Approve, Claude writes here which build it is in and which cards it made. You then find the cards on the Board, under To do.
 ```
 
 For an idea about all parts, or about the framework, Claude adds a box for each person under "You decide".
 
 ### New milestone
-Sets Stage to Prototype and Product to the product. Starts with the bar, then this text. The names in angle brackets are links to those pages.
+Sets Stage to Plan, Product to the product, and Places to Road to 1.0 and each part. The bar stands at the top and the tiles at the bottom. The names in angle brackets are links to those pages.
 
 ```markdown
 **Goal:** what people can do when this milestone is finished.
 
-## Prototype
+## 1 · Planning
+
+Approved ideas bring their own cards here. When you think there is enough, agree on the prototype and the plan below. Then press Start or close at the top. Nobody writes code before that.
+
+### Prototype
 
 Claude joins the designs of the agreed ideas into one prototype, and puts it here. Nobody writes code while the status is Draft.
 
@@ -231,9 +279,9 @@ Claude joins the designs of the agreed ideas into one prototype, and puts it her
 - [ ] Person A agrees
 - [ ] Person B agrees
 
-## Plan
+### Plan
 
-Claude splits the agreed prototype into items and makes a card for each one. Shared work goes first. One area belongs to one Claude. About a third stays unassigned.
+The cards of each approved idea are already on the board. Claude checks them against the agreed prototype and adds what is missing. Shared work goes first. One area belongs to one Claude. About a third stays unassigned.
 
 | Item | Area | Size | Needs first | Built by |
 | --- | --- | --- | --- | --- |
@@ -241,18 +289,20 @@ Claude splits the agreed prototype into items and makes a card for each one. Sha
 
 **Not in this milestone:**
 
-Once agreed, a Claude copies this plan to docs/milestones in GitHub.
+- [ ] The plan is agreed and a Claude copied it to docs/milestones in GitHub
 
-## Build
+## 2 · Building
 
-The board is on <Home>. The pull requests are in each workspace, <Part A> and <Part B>.
+The cards are on <Board>. The bars at the top of this page follow them. The pull requests are in each workspace, <Part A> and <Part B>.
 
-## Release
+## 3 · Closing
+
+Do these checks when every card is Done. Then press Start or close at the top, and the next build opens for planning by itself. Closing here publishes nothing on GitHub.
 
 - [ ] Every card is Done or moved to a later milestone
 - [ ] Each part is checked by a person
 - [ ] A person publishes the release on GitHub
-- [ ] The summary below is filled in
+- [ ] The summary and the short review below are filled in
 
 **New:**
 
@@ -260,7 +310,7 @@ The board is on <Home>. The pull requests are in each workspace, <Part A> and <P
 
 **Known problem:**
 
-## Review
+### Short review
 
 | Question | Answer |
 | --- | --- |
@@ -284,31 +334,31 @@ Add each lesson or rule change to <Decisions and lessons>.
 | Button | Where | First action | Second action |
 | --- | --- | --- | --- |
 | New idea | Each workspace | Add page to Ideas, with the template New idea. Part = that part, Idea by = Whoever clicked | Open Page added |
-| New shared idea | Home | The same, with Part = all parts | Open Page added |
+| New shared idea | Home | The same, with Part = Both | Open Page added |
 | Ask Claude | Each idea | Edit property on This page: Claude = Asked | |
-| Approve | Each idea | Edit property on This page: Stage = the first formula below, Claude = the second | |
-| Make a card | Each idea | Add page to Cards. Name = This page's Name, Status = To do, From idea = This page, For milestone = This page's Milestone, Part = This page's Part | Open Page added |
+| Approve | Each idea | Edit property on This page: Stage and Claude, with the formulas for Approve | |
+| Start or close | Each milestone | Edit property on This page: Stage, with its formula | |
 | Make a card | Each milestone | Add page to Cards. For milestone = This page, Status = To do | Open Page added |
-| Next step | Each milestone | Edit property on This page: Stage = the third formula below | |
+
+The formulas are in [notion-formulas.md](notion-formulas.md#buttons).
 
 ### Limits
-- Next step only changes the stage. It does not check boxes, make cards or publish anything.
-- Approve does not check that every card is Done, so press it a second time only when the status is Check.
-- Make a card on a milestone leaves Part empty. Fill it in, or the card shows only on Home and counts for no part. A card without a milestone shows on no board.
-- No button fills in Version. Type it on the card.
+- Start or close starts only the release in Planning, and only when it holds a card. It closes only when every card is Done. At any other moment it changes nothing. Notion still says that the button ran, and the line at the top of the page says what is missing.
+- Approve does not check that every card is Done, so press it a second time only at step 6.
+- Make a card is for fixes and for work without an idea. It leaves Part and Version empty. Fill them in, or the card shows only on Home and counts for no part.
 
 ## Ask Claude
 
 The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Tested on 2026-12-31, on a computer:** a new idea for each of two parts, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and took about 2 minutes with a mockup. Taking a rejected idea out of the mockup.
+**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup.
 
-**Not tested yet:** the pages on a phone, the second Approve, two runs at the same time, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
+**Not tested yet:** the pages on a phone, the second Approve, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
 1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
-2. **A view in Ideas** with the filter Idea by = that person. All tasks also share one view, "Waiting for Claude", with the filter Claude = Asked.
+2. **A view in Ideas** with the filter Idea by = that person. All tasks also share four views: "Waiting for Claude" in Ideas, with the filter Claude = Asked, and the three backlog views in [The lists](#the-lists).
 3. **An automation in Ideas** for that view. When Claude is set to Asked, it sends a webhook without any fields:
    - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
    - Header `anthropic-version`: `2023-06-01`
@@ -322,82 +372,8 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
 | --- | --- |
 | New | Checks it, draws the design as a picture in the idea and suggests where it fits |
 | Decide | Changes the design after the comments |
-| Building | Adds it to its part's mockup, if there is one, then links it to an existing milestone. A milestone that was Not planned moves to Prototype |
+| Building | Adds it to its part's mockup, if there is one. Puts it in the release that the person chose, or else in the suggested one. Makes one to four cards. If the person chose another release later, moves its open cards along |
 | Not now, with a shared mockup | Takes the idea out of the mockup |
 | Anything else | Nothing |
 
 **If an idea stays on Asked:** check that Idea by is filled in. If a request was refused, Notion pauses the automation and shows nothing on the idea. Fix the key, then turn the automation on again.
-
-## Formulas
-
-In buttons and their formulas, pick "This page" and its fields from the editor's suggestions. Typing it as plain text does not work.
-
-Approve, for Stage:
-
-```
-lets(s, This page.Stage, ifs(s == "Decide", "Building", s == "Building", "Ready", s))
-```
-
-Approve, for Claude. This starts Claude by itself after the first yes:
-
-```
-if(This page.Stage == "Decide", "Asked", This page.Claude)
-```
-
-Next step on a milestone:
-
-```
-lets(s, This page.Stage, ifs(s == "Prototype", "Plan", s == "Plan", "Build", s == "Build", "Release", s == "Release", "Review", s == "Review", "Done", s == "Done", "Done", "Prototype"))
-```
-
-Status, on an idea:
-
-```
-ifs(prop("Stage") == "Not now", "Not now", prop("Stage") == "New" or empty(prop("Stage")), "New", prop("Stage") == "Decide", "Decide", prop("Milestone").some(current.prop("Stage") == "Review" or current.prop("Stage") == "Done"), "Released", prop("Stage") == "Ready", "Ready", length(prop("Cards")) > 0 and prop("Cards").every(current.prop("Status") == "Done"), "Check", "Building")
-```
-
-Waiting for, on an idea:
-
-```
-ifs(prop("Claude") == "Asked" or prop("Claude") == "Working", "Claude", ["New", "Decide", "Check"].includes(prop("Status")) or (prop("Status") == "Building" and empty(prop("Cards"))), ifs(prop("Part") == "Part B", "Person B", prop("Part") == "Both", "Both of you", "Person A"), "")
-```
-
-What to do now, on an idea:
-
-```
-ifs(prop("Claude") == "Asked" and empty(prop("Idea by")), "Fill in Idea by, then press Ask Claude again", prop("Claude") == "Asked", "Claude starts in a moment", prop("Claude") == "Working", "Claude is working on it", prop("Status") == "New", "Write the idea, then press Ask Claude", prop("Status") == "Decide", "Look at the design below, then press Approve", prop("Status") == "Building" and empty(prop("Milestone")), "Press Ask Claude to put it in a milestone", prop("Status") == "Building" and empty(prop("Cards")), "Press Make a card for each step", prop("Status") == "Building", "Being built. Its cards are on the board", prop("Status") == "Check", "Try it. If it works, press Approve", prop("Status") == "Ready", "Nothing. It goes out with its milestone", prop("Status") == "Released", "Nothing. It is released", "Set aside. Set Stage to New to pick it up again")
-```
-
-What to do now, on a milestone:
-
-```
-ifs(prop("Stage") == "Not planned", "Press Next step when you start planning it", prop("Stage") == "Prototype", "Try the prototype. When both people agree, press Next step", prop("Stage") == "Plan" and empty(prop("Cards")), "Claude splits the work and makes the cards", prop("Stage") == "Plan", "Check the cards and who builds them, then press Next step", prop("Stage") == "Build", "Merge pull requests until every card is Done, then press Next step", prop("Stage") == "Release", "Do the last checks and publish, then press Next step", prop("Stage") == "Review", "Write what we learned, then press Next step", "Released. Fixes get a version such as 0.1.1")
-```
-
-The progress of Part A, on a milestone. Make the same for each part:
-
-```
-lets(cs, prop("Cards").filter(current.prop("Part") == "Part A" or current.prop("Part") == "Both"), main, cs.filter(not test(current.prop("Version"), "^[0-9]+[.][0-9]+[.][0-9]+")), fix, cs.filter(test(current.prop("Version"), "^[0-9]+[.][0-9]+[.][0-9]+")), n, length(main), d, length(main.filter(current.prop("Status") == "Done")), k, if(n == 0, 0, floor(d * 5 / n)), if(prop("Stage") == "Not planned", "Not planned yet", if(n == 0, "No cards yet", repeat("●", k) + repeat("○", 5 - k) + " " + format(d) + " of " + format(n)) + fix.map(current.prop("Version")).unique().sort().map(lets(v, current, "\n" + v + ": " + format(length(fix.filter(current.prop("Version") == v and current.prop("Status") == "Done"))) + " of " + format(length(fix.filter(current.prop("Version") == v))))).join("")))
-```
-
-Board, on a card:
-
-```
-lets(m, prop("For milestone").first(), if(empty(m) or m.prop("Stage") == "Not planned" or (m.prop("Stage") == "Done" and prop("Status") == "Done"), "", m.prop("Name")))
-```
-
-Go to, on an idea and then on a milestone. Replace each `<address of …>` with the address of that page in your own project. A copied project needs this too, because its formulas still open the old pages.
-
-```
-ifs(prop("Part") == "Part A", link("Part A workspace", "<address of Part A>"), prop("Part") == "Part B", link("Part B workspace", "<address of Part B>"), link("Home", "<address of Home>"))
-```
-
-```
-link("Home", "<address of Home>")
-```
-
-Step, on a card. Only needed for a plan page with its own steps. Replace the step names with your own, and add one line for every step, because a version that the formula doesn't name shows under "After 1.0":
-
-```
-ifs(empty(prop("Version")), "No step yet", prop("Version") == "0.1", "0.1 First step", prop("Version") == "0.2", "0.2 Second step", prop("Version") == "1.0", "1.0 Stable", "After 1.0")
-```
