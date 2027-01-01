@@ -15,7 +15,7 @@ This guide sets up another project with the same working framework. A person doe
    - `CLAUDE.md`
    - `.github/`
    - `docs/milestones/TEMPLATE.md`
-   - `docs/new-project.md`, `docs/notion-setup.md`, `docs/ask-claude-task.md`, `docs/join-a-project.md` and `docs/notion-sync.md`
+   - `docs/new-project.md`, `docs/notion-setup.md`, `docs/notion-formulas.md`, `docs/ask-claude-task.md`, `docs/join-a-project.md` and `docs/notion-sync.md`
 3. Write a new `PROJECT.md` with the headings Project, People, Parts, Approval and Splitting work. Use the one here as an example.
 4. Write a new `README.md`, and make one folder for each part, plus `shared/` if the parts share anything.
 5. **Person:** merge the first pull request, which holds all of this.
@@ -29,7 +29,7 @@ Do these in this order.
 1. **Copy.** Duplicate the old project's Home page and rename the copy. A Claude connected to Notion can do this, or a person can choose Duplicate in the page's menu. Wait until the copy is filled. For some seconds, parts of it look missing.
 2. **Pause the automations.** Open ⚡ in the copied Ideas database, and pause both automations before anyone presses a button. They arrive switched on. Approve and Ask Claude would start the old project's Claude.
 3. **Rename the parts.** In Notion itself, rename the options of the Part field in Ideas, Cards and GitHub. Use exactly the same names in all three, or Make a card leaves Part empty without a warning. Don't let a Claude rename them through the connector, because the pages then lose their Part. For another part, add an option in all three.
-4. **Correct the formulas.** They keep the old names and addresses, and show no error. See [Formulas](notion-setup.md#formulas).
+4. **Correct the formulas.** They keep the old names and addresses, and show no error. See [Formulas](notion-formulas.md).
 
    | Formula | What to replace | What goes wrong otherwise |
    | --- | --- | --- |
