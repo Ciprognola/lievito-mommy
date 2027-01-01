@@ -32,7 +32,7 @@ lets(m, prop("Milestone").first(), if(empty(m), false, prop("Cards").some(curren
 The other formulas read this one instead of the field Claude. It shows when Claude did not start within 4 minutes, or went quiet for 15 minutes.
 
 ```
-lets(c, prop("Claude"), quiet, dateBetween(now(), prop("Last change"), "minutes"), ifs(c == "Asked" and empty(prop("Idea by")), "No owner", c == "Asked" and quiet >= 4, "Not started", c == "Asked", "Starting", c == "Working" and quiet >= 15, "Stopped", c == "Working", "Working", ""))
+lets(c, prop("Claude"), quiet, dateBetween(now(), prop("Last change"), "minutes"), ifs(c == "Asked" and empty(prop("Idea by")), "No owner", c == "Asked" and quiet >= 4, "Not started", c == "Asked", "Starting", c == "Working" and quiet >= 15, "Stopped", c == "Working", "Working", c == "Again", "Reset", ""))
 ```
 
 ### Step
@@ -58,7 +58,7 @@ lets(s, prop("Status"), c, prop("Claude now"), p, if(empty(prop("Milestone")), "
 It compares the names in Claude's step as plain text, so they must match the options exactly. Here, Part A is the part with a mockup.
 
 ```
-lets(t, prop("Step"), c, prop("Claude now"), n, ifs(t == "Done", 7, t == "Not now", 0, toNumber(substring(t, 0, 1))), busy, c == "Starting" or c == "Working", subs, ifs(not busy, [], n == 2, ["Reads your idea and the plan", "Draws the picture", "Picks a build", "Checks the page"], n == 4 and prop("Part") != "Part A" and prop("Part") != "Both", ["Makes the cards", "Checks the page"], n == 4, ["Puts it in the app", "Makes the cards", "Checks the page"], []), k, if(c == "Working", subs.findIndex(current == format(prop("Claude's step"))), -1), live, if(empty(subs), "", subs.map("\n        " + ifs(index < k, style("✓  " + current, "green"), index == k, style("➜  " + current, "b", "purple"), style("○  " + current, "gray"))).join("") + style("\n        Last change at " + formatDate(prop("Last change"), "HH:mm"), "i", "gray")), head, ifs(n == 0, style("Set aside", "b", "gray"), n == 7, style("Finished", "b", "green"), c == "Starting", style(" Claude is starting ", "b", "purple_background"), busy, style(" Claude is working ", "b", "purple_background"), n == 5, style(" On the board ", "b", "blue_background"), style(" Your turn ", "b", "orange_background")), head + "  " + prop("What to do now") + "\n\n" + ["1  You write it and press Ask Claude", "2  Claude draws it and picks a build", "3  You look at it and press Approve", "4  Claude puts it in the build and makes the cards", "5  The cards are built on the board", "6  You try it and press Approve"].map(ifs(n == 0, style("○  " + current, "gray"), index + 1 < n, style("✓  " + current, "green"), index + 1 == n, style("➜  " + current, "b", "orange") + live, style("○  " + current, "gray"))).join("\n"))
+lets(t, prop("Step"), c, prop("Claude now"), n, ifs(t == "Done", 7, t == "Not now", 0, toNumber(substring(t, 0, 1))), busy, c == "Starting" or c == "Working", subs, ifs(not busy, [], n == 2, ["Reads your idea and the plan", "Draws the picture", "Picks a build", "Checks the page"], n == 4 and prop("Part") != "Part A" and prop("Part") != "Both", ["Makes the cards", "Fills in the build", "Checks the page"], n == 4, ["Puts it in the app", "Makes the cards", "Fills in the build", "Checks the page"], []), k, if(c == "Working", subs.findIndex(current == format(prop("Claude's step"))), -1), live, if(empty(subs), "", subs.map("\n        " + ifs(index < k, style("✓  " + current, "green"), index == k, style("➜  " + current, "b", "purple"), style("○  " + current, "gray"))).join("") + style("\n        Last change at " + formatDate(prop("Last change"), "HH:mm"), "i", "gray")), head, ifs(n == 0, style("Set aside", "b", "gray"), n == 7, style("Finished", "b", "green"), c == "Starting", style(" Claude is starting ", "b", "purple_background"), busy, style(" Claude is working ", "b", "purple_background"), n == 5, style(" On the board ", "b", "blue_background"), style(" Your turn ", "b", "orange_background")), head + "  " + prop("What to do now") + "\n\n" + ["1  You write it and press Ask Claude", "2  Claude draws it and picks a build", "3  You look at it and press Approve", "4  Claude puts it in the build and makes the cards", "5  The cards are built on the board", "6  You try it and press Approve"].map(ifs(n == 0, style("○  " + current, "gray"), index + 1 < n, style("✓  " + current, "green"), index + 1 == n, style("➜  " + current, "b", "orange") + live, style("○  " + current, "gray"))).join("\n"))
 ```
 
 ### Plan
@@ -72,7 +72,7 @@ Replace each `<address of …>` in Go to with the address of that page in your o
 ### Go to
 
 ```
-lets(c, prop("Claude"), quiet, dateBetween(now(), prop("Last change"), "minutes"), ifs(c == "Asked" and empty(prop("Idea by")), "No owner", c == "Asked" and quiet >= 4, "Not started", c == "Asked", "Starting", c == "Working" and quiet >= 15, "Stopped", c == "Working", "Working", c == "Again", "Reset", ""))
+ifs(prop("Part") == "Part A", link("Part A workspace", "<address of Part A>"), prop("Part") == "Part B", link("Part B workspace", "<address of Part B>"), link("Home", "<address of Home>"))
 ```
 
 ## Milestones
