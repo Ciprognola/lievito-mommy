@@ -23,6 +23,8 @@ A Claude connected to Notion can make everything here except the buttons, the au
 
 The top of each idea shows these steps live: the current one, who acts, what to do now, and its release with its cards. The work runs on the Claude of the person whose idea it is. See [Ask Claude](#ask-claude).
 
+While Claude works, the top also lists its small steps and the time of the last change. A person can keep the page open, and it updates by itself.
+
 An idea can go into any release that is not closed, by its size and by what is already planned. The rules are in [CLAUDE.md](../CLAUDE.md), and the exact steps in [ask-claude-task.md](ask-claude-task.md).
 
 ### From planning to a closed release
@@ -103,6 +105,9 @@ The names marked * are used by the GitHub workflow and must match exactly.
 | Cards to move | Formula | True when a person chose another release and the open cards are still in the old one |
 | Idea by | Person | Whose idea it is |
 | Claude | Select | Asked, Working, Finished. Empty means not asked |
+| Claude's step | Select, hidden | Reads your idea and the plan, Draws the picture, Picks a build, Puts it in the app, Makes the cards, Checks the page. Claude sets it while it works and empties it at the end |
+| Last change | Last edited time, hidden | Fills itself. Shows when Claude last did something |
+| Claude now | Formula, hidden | Whether Claude is starting, working, did not start or stopped |
 | Milestone | Relation | Milestones, two-way with its Ideas field |
 | Where it fits | Text | The release that Claude suggests, and why |
 | Cards | Relation | Cards, two-way with its From idea field |
@@ -335,7 +340,7 @@ Add each lesson or rule change to <Decisions and lessons>.
 | --- | --- | --- | --- |
 | New idea | Each workspace | Add page to Ideas, with the template New idea. Part = that part, Idea by = Whoever clicked | Open Page added |
 | New shared idea | Home | The same, with Part = Both | Open Page added |
-| Ask Claude | Each idea | Edit property on This page: Claude = Asked | |
+| Ask Claude | Each idea | Edit property on This page: Claude and Idea by, with the formulas for Ask Claude | |
 | Approve | Each idea | Edit property on This page: Stage and Claude, with the formulas for Approve | |
 | Start or close | Each milestone | Edit property on This page: Stage, with its formula | |
 | Make a card | Each milestone | Add page to Cards. For milestone = This page, Status = To do | Open Page added |
@@ -349,15 +354,15 @@ The formulas are in [notion-formulas.md](notion-formulas.md#buttons).
 
 ## Ask Claude
 
-The button only sets the idea's Claude field to Asked. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
+The button sets the idea's Claude field to Asked, and fills in Idea by with the person who pressed it when it is empty. The rest is set up once for each person, so an idea always runs on its owner's Claude, whoever presses the button. Runs count towards that person's normal Claude plan.
 
-**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup.
+**Tested on 2026-12-31 and 2027-01-01, on a computer:** a new idea, finished in 1 to 1.5 minutes. A change after a comment. An approval, which started Claude by itself and made the cards. A small and a large idea, which went to different releases. Cards that moved along when a person chose another release. Taking a rejected idea out of the mockup. An idea without an owner, which the button filled in, with its steps moving on the open page.
 
-**Not tested yet:** the pages on a phone, the second Approve, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
+**Not tested yet:** the steps after Approve in a real run, the pages on a phone, the second Approve, and a second person's button. The task's own phone notification did not arrive in a test, so use the Notion one below.
 
 Each person needs access to Notion, the Notion connector in their Claude, and these three things:
 
-1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
+1. **A scheduled task in their own Claude**, without a schedule and with an API trigger. It looks for ideas where Claude is Asked and Idea by is that person. It sets Claude to Working, does the work for the idea's stage and sets Claude's step as it goes, then sets Finished. It must search for Asked, because the request does not say which idea was pressed. Its instructions are in [ask-claude-task.md](ask-claude-task.md).
 2. **A view in Ideas** with the filter Idea by = that person. All tasks also share four views: "Waiting for Claude" in Ideas, with the filter Claude = Asked, and the three backlog views in [The lists](#the-lists).
 3. **An automation in Ideas** for that view. When Claude is set to Asked, it sends a webhook without any fields:
    - Address: the task's own address, `https://api.anthropic.com/v1/claude_code/routines/<task id>/fire`
@@ -376,4 +381,4 @@ Each person needs access to Notion, the Notion connector in their Claude, and th
 | Not now, with a shared mockup | Takes the idea out of the mockup |
 | Anything else | Nothing |
 
-**If an idea stays on Asked:** check that Idea by is filled in. If a request was refused, Notion pauses the automation and shows nothing on the idea. Fix the key, then turn the automation on again.
+**If Claude does not start or stops:** the top of the idea says so, after 4 minutes without a start or 15 minutes without a change, and asks to press Ask Claude again. If that doesn't help, open ⚡ in Ideas. When a request was refused, Notion pauses the automation there and shows nothing on the idea. Fix the key, then turn the automation on again.

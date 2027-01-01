@@ -6,7 +6,7 @@ Replace Part A, Part B, Person A and Person B with your own names, exactly as th
 
 | Database | Fields |
 | --- | --- |
-| Ideas | Waiting for, Go to |
+| Ideas | Waiting for, Journey, Go to |
 | Milestones | Part A, Part B, Go to |
 | Places | Progress |
 | Cards | Step, if you use it |
@@ -27,28 +27,38 @@ ifs(prop("Stage") == "Not now", "Not now", prop("Stage") == "New" or empty(prop(
 lets(m, prop("Milestone").first(), if(empty(m), false, prop("Cards").some(current.prop("Status") != "Done" and current.prop("For milestone").map(current.prop("Name")).first() != m.prop("Name"))))
 ```
 
+### Claude now
+
+The other formulas read this one instead of the field Claude. It shows when Claude did not start within 4 minutes, or went quiet for 15 minutes.
+
+```
+lets(c, prop("Claude"), quiet, dateBetween(now(), prop("Last change"), "minutes"), ifs(c == "Asked" and empty(prop("Idea by")), "No owner", c == "Asked" and quiet >= 4, "Not started", c == "Asked", "Starting", c == "Working" and quiet >= 15, "Stopped", c == "Working", "Working", ""))
+```
+
 ### Step
 
 ```
-lets(busy, prop("Claude") == "Asked" or prop("Claude") == "Working", s, prop("Status"), ifs(s == "Not now", "Not now", s == "Released" or s == "Ready", "Done", s == "Check", "6 · You try it", s == "Building" and (busy or empty(prop("Cards")) or empty(prop("Milestone")) or prop("Cards to move")), "4 · Claude plans it", s == "Building", "5 · It is built", busy, "2 · Claude draws it", s == "Decide", "3 · You decide", "1 · You write it"))
+lets(busy, prop("Claude now") == "Starting" or prop("Claude now") == "Working", s, prop("Status"), ifs(s == "Not now", "Not now", s == "Released" or s == "Ready", "Done", s == "Check", "6 · You try it", s == "Building" and (busy or empty(prop("Cards")) or empty(prop("Milestone")) or prop("Cards to move")), "4 · Claude plans it", s == "Building", "5 · It is built", busy, "2 · Claude draws it", s == "Decide", "3 · You decide", "1 · You write it"))
 ```
 
 ### Waiting for
 
 ```
-ifs(prop("Claude") == "Asked" or prop("Claude") == "Working", "Claude", ["New", "Decide", "Check"].includes(prop("Status")) or prop("Step") == "4 · Claude plans it", ifs(prop("Part") == "Part B", "Person B", prop("Part") == "Both", "Both of you", "Person A"), "")
+ifs(prop("Claude now") == "Starting" or prop("Claude now") == "Working", "Claude", ["New", "Decide", "Check"].includes(prop("Status")) or prop("Step") == "4 · Claude plans it", ifs(prop("Part") == "Part B", "Person B", prop("Part") == "Both", "Both of you", "Person A"), "")
 ```
 
 ### What to do now
 
 ```
-lets(s, prop("Status"), p, if(empty(prop("Milestone")), "", prop("Milestone").first().prop("Phase")), ifs(prop("Claude") == "Asked" and empty(prop("Idea by")), "Fill in Idea by, then press Ask Claude again.", prop("Claude") == "Asked", "Claude starts in a moment. Nothing for you to do.", prop("Claude") == "Working" and s == "Building", "Claude is putting it in its build and making the cards. Nothing for you to do.", prop("Claude") == "Working", "Claude is working on the picture. Nothing for you to do.", s == "New", "Write one sentence, then press Ask Claude.", s == "Decide", "Look at the picture. Press Approve, or write a comment and press Ask Claude.", s == "Building" and (empty(prop("Milestone")) or empty(prop("Cards"))), "Press Ask Claude. It puts the idea in a build and makes the cards.", s == "Building" and prop("Cards to move"), "Its build was changed. Press Ask Claude to move its cards too.", s == "Building" and p == "Backlog", "Its cards wait in the backlog of a later build. Nothing for you to do now.", s == "Building" and p == "Planning", "Its cards are planned. They are built after a person starts the build.", s == "Building", "Its cards are on the board. Nothing for you to do until they are all Done.", s == "Check", "Every card is Done. Try it, and press Approve if it works.", s == "Ready", "You approved it. It goes out with its build.", s == "Released", "It is released.", "Set aside. Set Stage to New to pick it up again."))
+lets(s, prop("Status"), c, prop("Claude now"), p, if(empty(prop("Milestone")), "", prop("Milestone").first().prop("Phase")), ifs(c == "No owner" or c == "Not started", "Claude did not start. Press Ask Claude to reset it, then press it once more.", c == "Stopped", "Claude stopped before it was done. Press Ask Claude again.", c == "Starting", "Claude starts within a minute. Keep this page open, it updates by itself.", c == "Working" and s == "Building", "Claude is putting it in its build and making the cards. This page updates by itself.", c == "Working", "Claude is working on your idea. This page updates by itself.", s == "New", "Write one sentence, then press Ask Claude.", s == "Decide", "Look at the picture. Press Approve, or write a comment and press Ask Claude.", s == "Building" and (empty(prop("Milestone")) or empty(prop("Cards"))), "Press Ask Claude. It puts the idea in a build and makes the cards.", s == "Building" and prop("Cards to move"), "Its build was changed. Press Ask Claude to move its cards too.", s == "Building" and p == "Backlog", "Its cards wait in the backlog of a later build. Nothing for you to do now.", s == "Building" and p == "Planning", "Its cards are planned. They are built after a person starts the build.", s == "Building", "Its cards are on the board. Nothing for you to do until they are all Done.", s == "Check", "Every card is Done. Try it, and press Approve if it works.", s == "Ready", "You approved it. It goes out with its build.", s == "Released", "It is released.", "Set aside. Set Stage to New to pick it up again."))
 ```
 
 ### Journey
 
+It compares the names in Claude's step as plain text, so they must match the options exactly. Here, Part A is the part with a mockup.
+
 ```
-lets(t, prop("Step"), n, ifs(t == "Done", 7, t == "Not now", 0, toNumber(substring(t, 0, 1))), you, ["1", "3", "6"].includes(substring(t, 0, 1)), head, ifs(n == 0, style("Set aside", "b", "gray"), n == 7, style("Finished", "b", "green"), you or (n == 4 and prop("Claude") != "Asked" and prop("Claude") != "Working"), style(" Your turn ", "b", "orange_background"), n == 5, style(" On the board ", "b", "blue_background"), style(" Claude is busy ", "b", "purple_background")), head + "  " + prop("What to do now") + "\n\n" + ["1  You write it and press Ask Claude", "2  Claude draws it and picks a build", "3  You look at it and press Approve", "4  Claude puts it in the build and makes the cards", "5  The cards are built on the board", "6  You try it and press Approve"].map(ifs(n == 0, style("○  " + current, "gray"), index + 1 < n, style("✓  " + current, "green"), index + 1 == n, style("➜  " + current, "b", "orange"), style("○  " + current, "gray"))).join("\n"))
+lets(t, prop("Step"), c, prop("Claude now"), n, ifs(t == "Done", 7, t == "Not now", 0, toNumber(substring(t, 0, 1))), busy, c == "Starting" or c == "Working", subs, ifs(not busy, [], n == 2, ["Reads your idea and the plan", "Draws the picture", "Picks a build", "Checks the page"], n == 4 and prop("Part") != "Part A" and prop("Part") != "Both", ["Makes the cards", "Checks the page"], n == 4, ["Puts it in the app", "Makes the cards", "Checks the page"], []), k, if(c == "Working", subs.findIndex(current == format(prop("Claude's step"))), -1), live, if(empty(subs), "", subs.map("\n        " + ifs(index < k, style("✓  " + current, "green"), index == k, style("➜  " + current, "b", "purple"), style("○  " + current, "gray"))).join("") + style("\n        Last change at " + formatDate(prop("Last change"), "HH:mm"), "i", "gray")), head, ifs(n == 0, style("Set aside", "b", "gray"), n == 7, style("Finished", "b", "green"), c == "Starting", style(" Claude is starting ", "b", "purple_background"), busy, style(" Claude is working ", "b", "purple_background"), n == 5, style(" On the board ", "b", "blue_background"), style(" Your turn ", "b", "orange_background")), head + "  " + prop("What to do now") + "\n\n" + ["1  You write it and press Ask Claude", "2  Claude draws it and picks a build", "3  You look at it and press Approve", "4  Claude puts it in the build and makes the cards", "5  The cards are built on the board", "6  You try it and press Approve"].map(ifs(n == 0, style("○  " + current, "gray"), index + 1 < n, style("✓  " + current, "green"), index + 1 == n, style("➜  " + current, "b", "orange") + live, style("○  " + current, "gray"))).join("\n"))
 ```
 
 ### Plan
@@ -162,6 +172,22 @@ ifs(empty(prop("Version")), "No step yet", prop("Version") == "0.1", "0.1 First 
 ## Buttons
 
 Pick "This page" and its fields from the editor's suggestions. Typing it as plain text does not work.
+
+### Ask Claude
+
+Keep both in one action. In a test, a second action lost its formula.
+
+For Claude. A press while Claude is busy changes nothing. A press on an idea that is stuck on Asked empties the field, and the next press starts Claude:
+
+```
+if(["Starting", "Working"].includes(This page.Claude now), This page.Claude, if(This page.Claude == "Asked", "", "Asked"))
+```
+
+For Idea by. It fills in the person who pressed, and keeps an owner who is already there:
+
+```
+if(empty(This page.Idea by), Whoever clicked, This page.Idea by.at(0))
+```
 
 ### Approve
 
