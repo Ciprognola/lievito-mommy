@@ -77,7 +77,7 @@ An idea can go into any build that is not closed, from the one in planning to th
 6. From the builds that are left, choose one by: which ideas belong together, how much each build already holds, and the size. An S idea that needs nothing first goes into the first open build, also the one in planning, because one small card does not fill a build. An L idea goes to a build where it does not push others out. An idea that only matters later goes far ahead.
 7. Before you write it down, check your choice: no card that the idea needs stands in a later build, and you can say what each earlier open build holds and why the idea is not there.
 8. Only a fix or a small enhancement to something that is already out goes into that closed build, with a Version such as 0.1.1. Say so clearly, so that the person can decide.
-9. An idea about the product goes only into the builds of that list. An idea without a Part goes into <the milestone for the framework>. Never suggest or make a new milestone, and never move other ideas or cards to make room: you may only suggest that.
+9. An idea about the product goes only into the builds of that list. An idea without a Part goes into the lowest milestone of the framework that is not closed, or into the next one while that one is being built. Never suggest or make a new milestone, and never move other ideas or cards to make room: you may only suggest that.
 
 IF STAGE IS NEW
 a. Fetch all of these before you write anything: Home (<address>), the workspace of the idea's part (<address of each>), and do both queries of WHERE AN IDEA GOES, step 2. Read a research page only if the idea needs it.
